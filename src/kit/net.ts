@@ -69,6 +69,9 @@ export function createNet({ idle, timeoutMs = 15000 }: NetProps) {
       });
       return result;
     },
+    runIf<T>(isCurrent: () => boolean, task: () => Promise<T>): Promise<T | undefined> {
+      return net.run(async () => (isCurrent() ? task() : undefined));
+    },
     async json<T>(url: string, init?: RequestInit): Promise<T> {
       return net.run(async () => {
         const res = await fetch(url, init);

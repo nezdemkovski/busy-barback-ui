@@ -155,6 +155,25 @@ describe("createNav", () => {
 });
 
 describe("createNet", () => {
+  test("a superseded task waiting behind an active request never starts", async () => {
+    const net = createNet({ idle: async () => {} });
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    const active = net.run(() => gate);
+    const stale = mock(async () => "old tab");
+    const skipped = net.runIf(() => false, stale);
+    const latest = net.runIf(
+      () => true,
+      async () => "active tab",
+    );
+    release();
+    await active;
+    expect(await skipped).toBeUndefined();
+    expect(await latest).toBe("active tab");
+    expect(stale).not.toHaveBeenCalled();
+    expect(net.busy).toBe(false);
+  });
+
   test("runs one request at a time, each after the screen is idle", async () => {
     const order: string[] = [];
     let idleCalls = 0;
@@ -257,6 +276,45 @@ function fakeTimers() {
 }
 
 describe("createPoller", () => {
+  test("coalesces a tab's pending poll and skips other tabs behind a slow request", async () => {
+    const net = createNet({ idle: async () => {} });
+    const t = fakeTimers();
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    const starts: string[] = [];
+    const tabTask = (tab: "friends" | "sales") => ({
+      every: 1000,
+      run: () =>
+        net.runIf(
+          () => poller.active === tab,
+          async () => void starts.push(tab),
+        ),
+    });
+    const poller = createPoller<"now" | "friends" | "sales">({
+      app: t,
+      now: t.now,
+      coalesce: true,
+      tasks: {
+        now: { every: 1000, run: () => net.run(() => gate) },
+        friends: tabTask("friends"),
+        sales: tabTask("sales"),
+      },
+    });
+
+    poller.switchTo("now");
+    await sleep(0);
+    for (const tab of ["friends", "sales", "friends", "sales"] as const) poller.switchTo(tab);
+    const drained = new Promise<void>((resolve) => {
+      // Let the poll tasks take their places before observing the queue drain.
+      setTimeout(() => net.whenIdle(resolve), 0);
+    });
+    await sleep(0);
+    release();
+    await drained;
+    expect(starts).toEqual(["sales"]);
+    poller.stop();
+  });
+
   test("refresh works when taken off the poller", async () => {
     const t = fakeTimers();
     let runs = 0;
