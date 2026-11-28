@@ -5,13 +5,27 @@ const KEYS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcde";
 export type Pixels = ReturnType<typeof pixels>;
 
 export function pixels(width: number, height: number) {
-  const px: (string | null)[] = Array.from({ length: width * height }, () => null);
+  const px = new Uint8Array(width * height);
+  const colors: string[] = [];
+  const index = new Map<string, number>();
+  const code = (color: string) => {
+    let i = index.get(color);
+    if (i === undefined) {
+      if (colors.length >= 255) throw new Error("xpm: more than 255 colors drawn");
+      i = colors.push(color);
+      index.set(color, i);
+    }
+    return i;
+  };
   return {
     set(x: number, y: number, color: string | null) {
-      if (x >= 0 && y >= 0 && x < width && y < height) px[y * width + x] = color;
+      if (x >= 0 && y >= 0 && x < width && y < height)
+        px[y * width + x] = color === null ? 0 : code(color);
     },
     get(x: number, y: number): string | null {
-      return x >= 0 && y >= 0 && x < width && y < height ? px[y * width + x]! : null;
+      if (x < 0 || y < 0 || x >= width || y >= height) return null;
+      const i = px[y * width + x]!;
+      return i ? colors[i - 1]! : null;
     },
     rect(x: number, y: number, w: number, h: number, color: string | null) {
       for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) this.set(x + i, y + j, color);
@@ -56,22 +70,27 @@ export function pixels(width: number, height: number) {
       });
     },
     xpm(): string {
-      const colors = [
-        ...new Set(px.filter((c): c is string => c !== null).map((c) => c.slice(0, 7))),
-      ];
-      if (colors.length > KEYS.length)
-        throw new Error(`xpm: ${colors.length} colors, at most ${KEYS.length}`);
-      const key = new Map(colors.map((c, i) => [c, KEYS[i]!]));
-      const rows = Array.from({ length: height }, (_, y) =>
-        Array.from({ length: width }, (__, x) => {
-          const c = px[y * width + x];
-          return c ? key.get(c.slice(0, 7))! : ".";
-        }).join(""),
-      );
-      return generateXpm2({
-        palette: { ".": "none", ...Object.fromEntries(colors.map((c) => [key.get(c)!, c])) },
-        grid: rows,
-      });
+      const keyOf = new Map<string, string>();
+      const palette: Record<string, string> = { ".": "none" };
+      const keys: string[] = ["."];
+      for (const c of colors) {
+        const rgb = c.slice(0, 7);
+        let k = keyOf.get(rgb);
+        if (k === undefined) {
+          if (keyOf.size >= KEYS.length) throw new Error(`xpm: more than ${KEYS.length} colors`);
+          k = KEYS[keyOf.size]!;
+          keyOf.set(rgb, k);
+          palette[k] = rgb;
+        }
+        keys.push(k);
+      }
+      const grid: string[] = [];
+      for (let y = 0; y < height; y++) {
+        let row = "";
+        for (let x = 0; x < width; x++) row += keys[px[y * width + x]!];
+        grid.push(row);
+      }
+      return generateXpm2({ palette, grid });
     },
   };
 }
