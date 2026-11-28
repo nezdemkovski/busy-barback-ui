@@ -117,6 +117,26 @@ describe("createNav", () => {
     expect(nav.close()).toBe(false);
   });
 
+  test("select jumps to a position and closes what is open", () => {
+    const { nav, changes } = make();
+    nav.select(2);
+    expect(nav.index).toBe(2);
+    nav.open();
+    nav.select(0);
+    expect([nav.opened, nav.index]).toEqual([null, 0]);
+    nav.select(0);
+    expect(changes()).toBe(3);
+  });
+
+  test("OK inside an open item steps on", () => {
+    const { app, press } = fakeApp();
+    const { nav } = make();
+    nav.bind(app);
+    press({ key: "ok", action: "short" });
+    press({ key: "ok", action: "short" });
+    expect([nav.opened, nav.index]).toEqual([0, 1]);
+  });
+
   test("bound to an app: Start, wheel, OK and Back", () => {
     const { app, press } = fakeApp();
     const { nav } = make();

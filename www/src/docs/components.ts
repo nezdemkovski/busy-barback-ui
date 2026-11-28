@@ -883,7 +883,8 @@ export const KIT_DOCS: ComponentDoc[] = [
     },
     notes: [
       "The wheel stops at the first and the last position. Start goes to the next tab and back to the first.",
-      "OK opens the item at the position when `canOpen` says so, and steps on otherwise. Back closes it; on a list, Back exits the app.",
+      "OK opens the item at the position when `canOpen` says so, and steps on otherwise, inside an open item too. Back closes it; on a list, Back exits the app.",
+      "`select(index)` jumps to a position on the list, closing what is open: back to the first screen when the data behind it changes.",
       "Inside an open item the wheel moves through its `openCount` positions, and closing it goes back to where the list was.",
     ],
     api: [{ name: "createNav", props: "NavProps" }],

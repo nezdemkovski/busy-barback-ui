@@ -66,6 +66,13 @@ export function createNav<T extends string>({
       }
       changed();
     },
+    select(at: number) {
+      const next = clamp(at, count(tab));
+      if (!opened && next === clamp(index, count(tab))) return;
+      opened = null;
+      index = next;
+      changed();
+    },
     open() {
       const at = clamp(index, count(tab));
       if (opened || !canOpen(tab, at)) return false;
@@ -84,7 +91,7 @@ export function createNav<T extends string>({
         app.on(Key.start, Press.short, () => nav.nextTab()),
         app.onWheel((d) => nav.step(d)),
         app.on(Key.ok, Press.short, () => {
-          if (!nav.open() && !opened) nav.step(1);
+          if (!nav.open()) nav.step(1);
         }),
         app.on(Key.back, Press.short, () => nav.close()),
       ];
