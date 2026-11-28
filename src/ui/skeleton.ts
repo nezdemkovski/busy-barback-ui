@@ -55,7 +55,7 @@ export function skeleton({
           radius,
           color: maskColor,
           z: z + 1,
-          key: id(key, "skeleton"),
+          key: id(key, `skeleton.${animated}`),
         })
       : null;
     if (mask) els.push(mask);

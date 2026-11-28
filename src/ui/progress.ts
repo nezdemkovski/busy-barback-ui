@@ -36,7 +36,7 @@ export function progress({
   z = layer.content,
   key,
 }: ProgressProps): Element[] {
-  const v = Math.max(0, Math.min(1, value));
+  const v = Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 0;
   const extra: Partial<RectangleElement> = radius ? { radius } : {};
   const vertical = orientation === Orientation.vertical;
   const fill: Partial<RectangleElement> = to
