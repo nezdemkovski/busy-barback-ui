@@ -1,0 +1,3629 @@
+{
+ "AppProps": [
+  {
+   "name": "id",
+   "type": "string",
+   "required": true,
+   "description": "Your app's id, `manifest.id`."
+  },
+  {
+   "name": "client",
+   "type": "RequestClient",
+   "required": true,
+   "description": "A busy-lib 1.1 client: `new BusyBarAppClient({ addr: __BUSY_ADDR__ })`."
+  },
+  {
+   "name": "priority",
+   "type": "number",
+   "default": "50",
+   "description": "Display priority, 1 to 100."
+  },
+  {
+   "name": "backExits",
+   "type": "boolean",
+   "default": "true",
+   "description": "A short Back exits the app unless a Back handler returns `true`."
+  },
+  {
+   "name": "onExit",
+   "type": "() => void",
+   "description": "Runs once on exit, after the timers stop."
+  },
+  {
+   "name": "listen",
+   "type": "Listen",
+   "default": "(globalThis as unknown as { listen: Listen }).listen",
+   "description": "The runtime's `listen`. Pass your own only in tests."
+  }
+ ],
+ "PollTask": [
+  {
+   "name": "every",
+   "type": "number",
+   "required": true,
+   "description": "Between refreshes, in ms."
+  },
+  {
+   "name": "run",
+   "type": "() => Promise<unknown>",
+   "required": true,
+   "description": "The refresh. A rejection counts as a failure."
+  },
+  {
+   "name": "fresh",
+   "type": "number",
+   "description": "On a switch back, an answer younger than this isn't asked again."
+  }
+ ],
+ "PollProps": [
+  {
+   "name": "app",
+   "type": "Pick<{ screen: { draw(elements: ((Omit<{ id: string; timeout?: number | undefined; display_until?: string | undefined; type: text | image | animation | countdown | rectangle | xpmbitmap; x?: number | undefined; y?: number | undefined; display?: back | front | undefined; align?: top_left | top_mid | top_right | mid_left | center | mid_right | bottom_left | bottom_mid | bottom_right | undefined; z_index?: number | undefined; }, type> & { text: string; font: tiny | small | normal | condensed | bold | large | extra_large | global | superscript; color?: string | undefined; width?: number | undefined; scroll_rate?: number | undefined; scroll_start_delay?: number | undefined; scroll_repeat_delay?: number | undefined; } & { type: text; }) | (Omit<{ id: string; timeout?: number | undefined; display_until?: string | undefined; type: text | image | animation | countdown | rectangle | xpmbitmap; x?: number | undefined; y?: number | undefined; display?: back | front | undefined; align?: top_left | top_mid | top_right | mid_left | center | mid_right | bottom_left | bottom_mid | bottom_right | undefined; z_index?: number | undefined; }, type> & ((({ path: string; } | { stock_path: string; }) & { opacity?: number | undefined; }) & { type: image; })) | (Omit<{ id: string; timeout?: number | undefined; display_until?: string | undefined; type: text | image | animation | countdown | rectangle | xpmbitmap; x?: number | undefined; y?: number | undefined; display?: back | front | undefined; align?: top_left | top_mid | top_right | mid_left | center | mid_right | bottom_left | bottom_mid | bottom_right | undefined; z_index?: number | undefined; }, type> & ((({ path?: string | undefined; } | { stock_path?: string | undefined; }) & { loop?: boolean | undefined; await_previous_end?: boolean | undefined; section?: string | undefined; opacity?: number | undefined; }) & { type: animation; })) | (Omit<{ id: string; timeout?: number | undefined; display_until?: string | undefined; type: text | image | animation | countdown | rectangle | xpmbitmap; x?: number | undefined; y?: number | undefined; display?: back | front | undefined; align?: top_left | top_mid | top_right | mid_left | center | mid_right | bottom_left | bottom_mid | bottom_right | undefined; z_index?: number | undefined; }, type> & { timestamp: string; color?: string | undefined; direction: time_left | time_since; show_hours: when_non_zero | always; } & { type: countdown; }) | (Omit<{ id: string; timeout?: number | undefined; display_until?: string | undefined; type: text | image | animation | countdown | rectangle | xpmbitmap; x?: number | undefined; y?: number | undefined; display?: back | front | undefined; align?: top_left | top_mid | top_right | mid_left | center | mid_right | bottom_left | bottom_mid | bottom_right | undefined; z_index?: number | undefined; }, type> & { width: number; height: number; radius?: number | undefined; fill?: none | solid | gradient_h | gradient_v | undefined; fill_colors?: string[] | undefined; border_width?: number | undefined; border_color?: string | undefined; } & { type: rectangle; }) | (Omit<{ id: string; timeout?: number | undefined; display_until?: string | undefined; type: text | image | animation | countdown | rectangle | xpmbitmap; x?: number | undefined; y?: number | undefined; display?: back | front | undefined; align?: top_left | top_mid | top_right | mid_left | center | mid_right | bottom_left | bottom_mid | bottom_right | undefined; z_index?: number | undefined; }, type> & { data: string; opacity?: number | undefined; } & { type: xpmbitmap; }))[], led?: string | null): Promise<void>; idle(): Promise<void>; forget(): void; }; readonly exited: boolean; on(key: Key, action: Press | null, fn: (e: InputEvent) => boolean | void): () => void; onWheel(fn: (delta: number) => void): () => void; after(ms: number, fn: () => void): () => void; every(ms: number, fn: () => void): () => void; exit(): void; }, after>",
+   "required": true,
+   "description": "The app, for its timers."
+  },
+  {
+   "name": "tasks",
+   "type": "Record<K, PollTask>",
+   "required": true,
+   "description": "What to refresh, by tab or any key you switch to."
+  },
+  {
+   "name": "backoff",
+   "type": "number[]",
+   "default": "[3000, 6000, 12000, 24000, 48000]",
+   "description": "Delays after the first, second, third failure, in ms."
+  },
+  {
+   "name": "now",
+   "type": "() => number",
+   "default": "() => Date.now()",
+   "description": "The clock. Pass your own only in tests."
+  },
+  {
+   "name": "onError",
+   "type": "(key: K, error: unknown) => void",
+   "description": "Runs on each failure, to log it."
+  }
+ ],
+ "NavProps": [
+  {
+   "name": "tabs",
+   "type": "readonly T[]",
+   "required": true,
+   "description": "The tabs, in the order Start goes through them."
+  },
+  {
+   "name": "count",
+   "type": "(tab: T) => number",
+   "required": true,
+   "description": "How many positions a tab has."
+  },
+  {
+   "name": "canOpen",
+   "type": "(tab: T, index: number) => boolean",
+   "default": "() => false",
+   "description": "Whether OK opens the item at a position."
+  },
+  {
+   "name": "openCount",
+   "type": "(tab: T, index: number) => number",
+   "default": "() => 1",
+   "description": "How many positions an open item has."
+  },
+  {
+   "name": "wrapTabs",
+   "type": "boolean",
+   "default": "true",
+   "description": "Start goes from the last tab back to the first."
+  },
+  {
+   "name": "onChange",
+   "type": "() => void",
+   "description": "Runs after every change: draw here."
+  }
+ ],
+ "NetProps": [
+  {
+   "name": "idle",
+   "type": "() => Promise<void>",
+   "required": true,
+   "description": "Resolves when nothing is being drawn: `app.screen.idle`."
+  },
+  {
+   "name": "timeoutMs",
+   "type": "number",
+   "default": "15000",
+   "description": "A request that takes longer fails."
+  }
+ ],
+ "CountdownProps": [
+  {
+   "name": "at",
+   "type": "number",
+   "required": true,
+   "description": "The moment, in milliseconds like `Date.now()`."
+  },
+  {
+   "name": "direction",
+   "type": "CountdownDirection",
+   "default": "CountdownDirection.left",
+   "description": "Time left until `at`, or time since it."
+  },
+  {
+   "name": "hours",
+   "type": "CountdownHours",
+   "default": "CountdownHours.auto",
+   "description": "Show hours only when there are some, or always."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "0",
+   "description": "Where the timer is anchored, by `align`."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "0",
+   "description": "Top of the digits."
+  },
+  {
+   "name": "align",
+   "type": "Align",
+   "default": "Align.start",
+   "description": "`Align.start` grows right from `x`, `Align.center` centers on it, `Align.end` grows left."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "Color."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "TagProps": [
+  {
+   "name": "text",
+   "type": "string",
+   "required": true,
+   "description": "The text."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "required": true,
+   "description": "The plate's left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "required": true,
+   "description": "The plate's top."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.info",
+   "description": "The tag's hue"
+  },
+  {
+   "name": "background",
+   "type": "string",
+   "default": "shade(color, 0.68)",
+   "description": "Background."
+  },
+  {
+   "name": "textColor",
+   "type": "string",
+   "default": "tint(color, 0.45)",
+   "description": "Text color."
+  },
+  {
+   "name": "paddingX",
+   "type": "number",
+   "default": "3",
+   "description": "Space left and right of the letters"
+  },
+  {
+   "name": "paddingY",
+   "type": "number",
+   "default": "2",
+   "description": "Space above and below the capitals"
+  },
+  {
+   "name": "radius",
+   "type": "number",
+   "default": "2",
+   "description": "Radius."
+  },
+  {
+   "name": "font",
+   "type": "DeviceFont",
+   "default": "typography.body",
+   "description": "Font."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer"
+  },
+  {
+   "name": "textOffset",
+   "type": "Offset",
+   "description": "Nudges the text from where it's centered on the plate."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "RingGaugeProps": [
+  {
+   "name": "value",
+   "type": "number",
+   "required": true,
+   "description": "How full, 0 to 1. It fills clockwise from the top."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "grid.picture.x",
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "grid.picture.y",
+   "description": "Top edge."
+  },
+  {
+   "name": "size",
+   "type": "number",
+   "default": "grid.picture.size",
+   "description": "The ring's width and height."
+  },
+  {
+   "name": "thickness",
+   "type": "number",
+   "default": "2",
+   "description": "The ring's width in pixels."
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "description": "A short text in the middle."
+  },
+  {
+   "name": "font",
+   "type": "DeviceFont",
+   "default": "Font.tiny",
+   "description": "The label's font."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.success",
+   "description": "The filled part."
+  },
+  {
+   "name": "trackColor",
+   "type": "string",
+   "default": "color.track",
+   "description": "The empty part."
+  },
+  {
+   "name": "labelColor",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "The label's color."
+  },
+  {
+   "name": "side",
+   "type": "Side",
+   "default": "Side.front",
+   "description": "The front display or the back one."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.picture",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "PieProps": [
+  {
+   "name": "values",
+   "type": "number[]",
+   "required": true,
+   "description": "The parts. Each gets its share of the circle."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "grid.picture.x",
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "grid.picture.y",
+   "description": "Top edge."
+  },
+  {
+   "name": "size",
+   "type": "number",
+   "default": "grid.picture.size",
+   "description": "The pie's width and height."
+  },
+  {
+   "name": "hole",
+   "type": "number",
+   "default": "0",
+   "description": "The radius of the hole, for a donut. 0 for a pie."
+  },
+  {
+   "name": "colors",
+   "type": "string[]",
+   "default": "chart",
+   "description": "The parts' colors, in turn."
+  },
+  {
+   "name": "gapColor",
+   "type": "string",
+   "default": "null",
+   "description": "A line between the parts, in the background color. Leave it out for none."
+  },
+  {
+   "name": "start",
+   "type": "number",
+   "default": "0",
+   "description": "Where the first part starts, in turns from the top: 0.25 is the right."
+  },
+  {
+   "name": "side",
+   "type": "Side",
+   "default": "Side.front",
+   "description": "The front display or the back one."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.picture",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "TextBlockProps": [
+  {
+   "name": "text",
+   "type": "string | string[]",
+   "required": true,
+   "description": "A text to wrap, or lines from `textBlockLines`."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "grid.full.x",
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "grid.line[0].y",
+   "description": "Top edge."
+  },
+  {
+   "name": "width",
+   "type": "number",
+   "default": "grid.full.width",
+   "description": "The width the lines wrap to."
+  },
+  {
+   "name": "rows",
+   "type": "number",
+   "default": "2",
+   "description": "How many lines show at once."
+  },
+  {
+   "name": "offset",
+   "type": "number",
+   "default": "0",
+   "description": "The first line shown."
+  },
+  {
+   "name": "lineStep",
+   "type": "number",
+   "default": "8 for typography.body, else the font's line height",
+   "description": "From one line's top to the next."
+  },
+  {
+   "name": "align",
+   "type": "Align",
+   "default": "Align.start",
+   "description": "Where each line sits across the width."
+  },
+  {
+   "name": "font",
+   "type": "DeviceFont",
+   "default": "typography.body",
+   "description": "Font."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "Color."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "SegmentedProps": [
+  {
+   "name": "options",
+   "type": "string[]",
+   "required": true,
+   "description": "The options' labels, in order."
+  },
+  {
+   "name": "index",
+   "type": "number",
+   "required": true,
+   "description": "The picked option."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "36, the middle",
+   "description": "Where the row is anchored, by `align`."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "4",
+   "description": "Top edge."
+  },
+  {
+   "name": "align",
+   "type": "Align",
+   "default": "Align.center",
+   "description": "`Align.start` grows right from `x`, `Align.center` centers on it, `Align.end` grows left."
+  },
+  {
+   "name": "style",
+   "type": "SegmentedStyle",
+   "default": "SegmentedStyle.plate",
+   "description": "How the picked option is marked."
+  },
+  {
+   "name": "gap",
+   "type": "number",
+   "default": "2",
+   "description": "Space between the options."
+  },
+  {
+   "name": "paddingX",
+   "type": "number",
+   "default": "3",
+   "description": "Space on each side of a label."
+  },
+  {
+   "name": "paddingY",
+   "type": "number",
+   "default": "2",
+   "description": "Space above and below a label."
+  },
+  {
+   "name": "radius",
+   "type": "number",
+   "default": "2",
+   "description": "Corner radius of the plate or the ring."
+  },
+  {
+   "name": "font",
+   "type": "DeviceFont",
+   "default": "typography.body",
+   "description": "Font."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "The labels' color. The other options get it faded."
+  },
+  {
+   "name": "activeColor",
+   "type": "string",
+   "default": "color.background on a plate, else color",
+   "description": "The picked label's color."
+  },
+  {
+   "name": "inactiveColor",
+   "type": "string",
+   "default": "withAlpha(color, 0.45)",
+   "description": "The other labels' color."
+  },
+  {
+   "name": "accent",
+   "type": "string",
+   "default": "color",
+   "description": "The plate's, the ring's or the underline's color."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "FocusRingProps": [
+  {
+   "name": "x",
+   "type": "number",
+   "required": true,
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "required": true,
+   "description": "Top edge."
+  },
+  {
+   "name": "width",
+   "type": "number",
+   "required": true,
+   "description": "Width."
+  },
+  {
+   "name": "height",
+   "type": "number",
+   "required": true,
+   "description": "Height."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.warning",
+   "description": "Color."
+  },
+  {
+   "name": "thickness",
+   "type": "number",
+   "default": "1",
+   "description": "Thickness."
+  },
+  {
+   "name": "radius",
+   "type": "number",
+   "default": "2",
+   "description": "Radius."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.chrome",
+   "description": "Layer"
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "StatusDotAtProps": [
+  {
+   "name": "box",
+   "type": "{ x: number; y: number; width: number; height: number; }",
+   "required": true,
+   "description": "The box to put the dot on."
+  },
+  {
+   "name": "corner",
+   "type": "Corner",
+   "default": "Corner.bottomRight",
+   "description": "Which corner."
+  },
+  {
+   "name": "size",
+   "type": "StatusDotSize",
+   "default": "small under 12 px, else regular",
+   "description": "The dot's size. By default regular on boxes 12 px and up, small below."
+  }
+ ],
+ "StatusDotProps": [
+  {
+   "name": "status",
+   "type": "active | online | busy | away | offline",
+   "required": true,
+   "description": "The status, from `theme.status`."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "grid.picture.x + grid.picture.size - SIDE[size]",
+   "description": "Left edge. By default over the picture's bottom-right corner."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "grid.picture.y + grid.picture.size - SIDE[size]",
+   "description": "Top edge. By default over the picture's bottom-right corner."
+  },
+  {
+   "name": "size",
+   "type": "StatusDotSize",
+   "default": "StatusDotSize.regular",
+   "description": "`small`: 2x2 with an outline. `regular`: 6x6, breathing."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "the status's color",
+   "description": "The small dot's color. The regular dot takes its colors from its animation."
+  },
+  {
+   "name": "outlineColor",
+   "type": "string",
+   "default": "color.background",
+   "description": "The small dot's outline."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.badge",
+   "description": "Layer"
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "ProgressProps": [
+  {
+   "name": "value",
+   "type": "number",
+   "required": true,
+   "description": "0 to 1."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "required": true,
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "grid.line[1]!.caps + Math.floor((grid.caps - 2) / 2)",
+   "description": "Top edge."
+  },
+  {
+   "name": "width",
+   "type": "number",
+   "default": "grid.text.x + grid.text.width - x",
+   "description": "Width."
+  },
+  {
+   "name": "height",
+   "type": "number",
+   "default": "2",
+   "description": "Height."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.success",
+   "description": "Color."
+  },
+  {
+   "name": "trackColor",
+   "type": "string",
+   "default": "color.track",
+   "description": "Track color."
+  },
+  {
+   "name": "orientation",
+   "type": "Orientation",
+   "default": "Orientation.horizontal",
+   "description": "`Orientation.vertical` fills upward"
+  },
+  {
+   "name": "reverse",
+   "type": "boolean",
+   "default": "false",
+   "description": "Fill from the other end: right to left, or top down"
+  },
+  {
+   "name": "to",
+   "type": "string",
+   "description": "A second color: the fill becomes a gradient from `color` to it, along the bar."
+  },
+  {
+   "name": "frame",
+   "type": "string",
+   "description": "An outline around the bar, the fill inset 1 px inside it."
+  },
+  {
+   "name": "radius",
+   "type": "number",
+   "default": "0",
+   "description": "Corner radius"
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer"
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "DeltaProps": [
+  {
+   "name": "value",
+   "type": "number",
+   "required": true,
+   "description": "The change; its sign picks the arrow and the color."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "required": true,
+   "description": "Left edge of the arrow."
+  },
+  {
+   "name": "baseline",
+   "type": "number",
+   "required": true,
+   "description": "The row the capitals' bottoms sit on."
+  },
+  {
+   "name": "decimals",
+   "type": "number",
+   "default": "1",
+   "description": "Decimals shown; dropped past `compactFrom`"
+  },
+  {
+   "name": "compactFrom",
+   "type": "number",
+   "default": "10",
+   "description": "From this size on, no decimals (\"+12%\")"
+  },
+  {
+   "name": "suffix",
+   "type": "string",
+   "default": "\"%\"",
+   "description": "After the number"
+  },
+  {
+   "name": "font",
+   "type": "DeviceFont",
+   "default": "typography.body",
+   "description": "Font."
+  },
+  {
+   "name": "upColor",
+   "type": "string",
+   "default": "color.success",
+   "description": "Up color."
+  },
+  {
+   "name": "downColor",
+   "type": "string",
+   "default": "color.error",
+   "description": "Down color."
+  },
+  {
+   "name": "flatColor",
+   "type": "string",
+   "default": "color.muted",
+   "description": "For zero"
+  },
+  {
+   "name": "gap",
+   "type": "number",
+   "default": "1",
+   "description": "Space between the arrow and the number"
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer"
+  },
+  {
+   "name": "arrowOffset",
+   "type": "Offset",
+   "description": "Nudges the arrow from where it's centered on the capitals."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "LoaderProps": [
+  {
+   "name": "x",
+   "type": "number",
+   "default": "1",
+   "description": "The spinner's left edge"
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "Math.floor((grid.height - SPINNER_SIZE) / 2)",
+   "description": "The spinner's top"
+  },
+  {
+   "name": "text",
+   "type": "string",
+   "description": "A word after the spinner, its capitals centered on it. None by default."
+  },
+  {
+   "name": "font",
+   "type": "DeviceFont",
+   "default": "typography.body",
+   "description": "Font."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "Color."
+  },
+  {
+   "name": "gap",
+   "type": "number",
+   "default": "3",
+   "description": "Space between the spinner and the word"
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer"
+  },
+  {
+   "name": "textOffset",
+   "type": "Offset",
+   "description": "Nudges the word from where it's centered on the spinner."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "PagerProps": [
+  {
+   "name": "count",
+   "type": "number",
+   "required": true,
+   "description": "How many there are."
+  },
+  {
+   "name": "index",
+   "type": "number",
+   "required": true,
+   "description": "The current position."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "Math.floor(grid.width / 2)",
+   "description": "Where the row (or column) is anchored, by `align`"
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "Math.floor(grid.height / 2) - 1",
+   "description": "Top edge."
+  },
+  {
+   "name": "align",
+   "type": "Align",
+   "default": "Align.center",
+   "description": "Alignment."
+  },
+  {
+   "name": "orientation",
+   "type": "Orientation",
+   "default": "Orientation.horizontal",
+   "description": "Direction."
+  },
+  {
+   "name": "size",
+   "type": "number",
+   "default": "2",
+   "description": "A pip's size"
+  },
+  {
+   "name": "activeSize",
+   "type": "number",
+   "default": "size * 2",
+   "description": "The current pip's length along the row"
+  },
+  {
+   "name": "gap",
+   "type": "number",
+   "default": "2",
+   "description": "Gap."
+  },
+  {
+   "name": "radius",
+   "type": "number",
+   "default": "0",
+   "description": "Each pip's corner radius."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "Color."
+  },
+  {
+   "name": "inactiveColor",
+   "type": "string",
+   "default": "withAlpha(color, 0.25)",
+   "description": "Inactive color."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.chrome",
+   "description": "Layer"
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "SegmentBarProps": [
+  {
+   "name": "count",
+   "type": "number",
+   "required": true,
+   "description": "How many there are."
+  },
+  {
+   "name": "index",
+   "type": "number",
+   "required": true,
+   "description": "The current segment; those up to it fill (or only it, with `only`)."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "0",
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "grid.height - 1",
+   "description": "Top edge."
+  },
+  {
+   "name": "width",
+   "type": "number",
+   "default": "grid.width",
+   "description": "Width."
+  },
+  {
+   "name": "height",
+   "type": "number",
+   "default": "1",
+   "description": "Height."
+  },
+  {
+   "name": "gap",
+   "type": "number",
+   "default": "1",
+   "description": "Gap."
+  },
+  {
+   "name": "radius",
+   "type": "number",
+   "default": "0",
+   "description": "Each segment's corner radius."
+  },
+  {
+   "name": "only",
+   "type": "boolean",
+   "default": "false",
+   "description": "Fill only the current segment"
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.warning",
+   "description": "Color."
+  },
+  {
+   "name": "trackColor",
+   "type": "string",
+   "default": "withAlpha(color.foreground, 0.16)",
+   "description": "Track color."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.chrome",
+   "description": "Layer"
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "KeyHintProps": [
+  {
+   "name": "keyName",
+   "type": "string",
+   "required": true,
+   "description": "The button: `HintKey.start`, `ok`, `back`, `wheel`, or your own text."
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "description": "What the button does."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "required": true,
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "required": true,
+   "description": "Top edge."
+  },
+  {
+   "name": "align",
+   "type": "Align",
+   "default": "Align.start",
+   "description": "Where `x` is: the hint's left edge, middle or right edge."
+  },
+  {
+   "name": "keyFont",
+   "type": "DeviceFont",
+   "default": "typography.caption",
+   "description": "The button name's font."
+  },
+  {
+   "name": "font",
+   "type": "DeviceFont",
+   "default": "typography.body",
+   "description": "Font."
+  },
+  {
+   "name": "keyColor",
+   "type": "string",
+   "default": "color.background",
+   "description": "The button name's color."
+  },
+  {
+   "name": "plateColor",
+   "type": "string",
+   "default": "color.muted",
+   "description": "The plate's color."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "Color."
+  },
+  {
+   "name": "paddingX",
+   "type": "number",
+   "default": "2",
+   "description": "Space left and right of the button name."
+  },
+  {
+   "name": "paddingY",
+   "type": "number",
+   "default": "1",
+   "description": "Space above and below it."
+  },
+  {
+   "name": "radius",
+   "type": "number",
+   "default": "1",
+   "description": "The plate's corner radius."
+  },
+  {
+   "name": "gap",
+   "type": "number",
+   "default": "3",
+   "description": "Space between the plate and the label."
+  },
+  {
+   "name": "labelOffset",
+   "type": "Offset",
+   "description": "Nudges the label from where it's centered on the plate."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "TextRunProps": [
+  {
+   "name": "parts",
+   "type": "TextPart[]",
+   "required": true,
+   "description": "The texts, each with its own font and color."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "required": true,
+   "description": "Where the run is anchored: its left edge, middle or right edge, by `align`."
+  },
+  {
+   "name": "baseline",
+   "type": "number",
+   "required": true,
+   "description": "The row the capitals' bottoms sit on (the baseline)."
+  },
+  {
+   "name": "align",
+   "type": "Align",
+   "default": "Align.start",
+   "description": "Alignment."
+  },
+  {
+   "name": "gap",
+   "type": "number",
+   "default": "1",
+   "description": "Space between the parts' ink"
+  },
+  {
+   "name": "font",
+   "type": "DeviceFont",
+   "default": "typography.body",
+   "description": "Font."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "Color."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer"
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "ValueUnitProps": [
+  {
+   "name": "x",
+   "type": "number",
+   "required": true,
+   "description": "Where the run is anchored: its left edge, middle or right edge, by `align`."
+  },
+  {
+   "name": "align",
+   "type": "Align",
+   "default": "Align.start",
+   "description": "Alignment."
+  },
+  {
+   "name": "baseline",
+   "type": "number",
+   "required": true,
+   "description": "The row the capitals' bottoms sit on (the baseline)."
+  },
+  {
+   "name": "gap",
+   "type": "number",
+   "default": "2",
+   "description": "Space between the parts' ink"
+  },
+  {
+   "name": "font",
+   "type": "DeviceFont",
+   "default": "Font.small",
+   "description": "Font."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "Color."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer"
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  },
+  {
+   "name": "value",
+   "type": "string",
+   "required": true,
+   "description": "The value."
+  },
+  {
+   "name": "unit",
+   "type": "string",
+   "required": true,
+   "description": "Unit."
+  },
+  {
+   "name": "valueFont",
+   "type": "DeviceFont",
+   "default": "typography.title",
+   "description": "Value font."
+  },
+  {
+   "name": "unitFont",
+   "type": "DeviceFont",
+   "default": "typography.body",
+   "description": "Unit font."
+  },
+  {
+   "name": "unitColor",
+   "type": "string",
+   "default": "color.muted",
+   "description": "Unit color."
+  },
+  {
+   "name": "unitOffset",
+   "type": "Offset",
+   "description": "Nudges the unit from its place on the baseline."
+  }
+ ],
+ "SpriteProps": [
+  {
+   "name": "sprite",
+   "type": "Sprite",
+   "required": true,
+   "description": "The palette and the frames."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "required": true,
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "required": true,
+   "description": "Top edge."
+  },
+  {
+   "name": "frame",
+   "type": "number",
+   "default": "0",
+   "description": "Which frame, from `spriteFrame`."
+  },
+  {
+   "name": "mirror",
+   "type": "boolean",
+   "default": "false",
+   "description": "Flips it left to right."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.picture",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "SparklineProps": [
+  {
+   "name": "values",
+   "type": "number[]",
+   "required": true,
+   "description": "One value per column; resampled when there are more or fewer than `width`."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "0",
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "required": true,
+   "description": "Top edge."
+  },
+  {
+   "name": "width",
+   "type": "number",
+   "default": "grid.width",
+   "description": "Width."
+  },
+  {
+   "name": "height",
+   "type": "number",
+   "required": true,
+   "description": "Height."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.success",
+   "description": "Color."
+  },
+  {
+   "name": "fillColor",
+   "type": "string",
+   "default": "shade(color, 0.7)",
+   "description": "The area under the line; null for none"
+  },
+  {
+   "name": "fillTo",
+   "type": "string",
+   "description": "Fades the area to this color toward the bottom."
+  },
+  {
+   "name": "series",
+   "type": "SparkSeries[]",
+   "default": "[]",
+   "description": "More lines on the same scale, each with its color and fill."
+  },
+  {
+   "name": "stacked",
+   "type": "boolean",
+   "default": "false",
+   "description": "Piles the series up on the first one."
+  },
+  {
+   "name": "expand",
+   "type": "boolean",
+   "default": "false",
+   "description": "With `stacked`, every column adds up to the full height."
+  },
+  {
+   "name": "curve",
+   "type": "Curve",
+   "default": "Curve.linear",
+   "description": "Straight lines between values, or steps."
+  },
+  {
+   "name": "dots",
+   "type": "boolean",
+   "default": "false",
+   "description": "Marks every value with a dot."
+  },
+  {
+   "name": "dotColor",
+   "type": "string",
+   "description": "The dots' color. By default the line's."
+  },
+  {
+   "name": "cursor",
+   "type": "number",
+   "description": "The index of the value a line goes through. Leave it out for none."
+  },
+  {
+   "name": "cursorColor",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "The cursor line and its dot."
+  },
+  {
+   "name": "reference",
+   "type": "number",
+   "description": "Dashes a line at this value."
+  },
+  {
+   "name": "referenceColor",
+   "type": "string",
+   "default": "color.muted",
+   "description": "The reference line."
+  },
+  {
+   "name": "min",
+   "type": "number",
+   "default": "the series' lowest",
+   "description": "The value at the bottom"
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "default": "the series' highest",
+   "description": "The value at the top"
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer"
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "CornerMaskProps": [
+  {
+   "name": "x",
+   "type": "number",
+   "required": true,
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "required": true,
+   "description": "Top edge."
+  },
+  {
+   "name": "width",
+   "type": "number",
+   "required": true,
+   "description": "Width."
+  },
+  {
+   "name": "height",
+   "type": "number",
+   "required": true,
+   "description": "Height."
+  },
+  {
+   "name": "radius",
+   "type": "number",
+   "required": true,
+   "description": "Radius."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "required": true,
+   "description": "Color."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "required": true,
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "SkeletonProps": [
+  {
+   "name": "shape",
+   "type": "SkeletonShape",
+   "description": "A built shape: its size and its breathing animation."
+  },
+  {
+   "name": "width",
+   "type": "number",
+   "default": "the shape's, or 14",
+   "description": "Width. A size a shape has gets that shape's animation; any other size gets a still box."
+  },
+  {
+   "name": "height",
+   "type": "number",
+   "default": "the shape's, or 14",
+   "description": "Height."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "required": true,
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "required": true,
+   "description": "Top edge."
+  },
+  {
+   "name": "radius",
+   "type": "number",
+   "default": "0",
+   "description": "Corner radius, by a mask over the corners."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "between the breathing greys",
+   "description": "The still box's color, for sizes without an animation."
+  },
+  {
+   "name": "maskColor",
+   "type": "string",
+   "default": "color.background",
+   "description": "The corner mask's color: the background around the placeholder."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer"
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "AvatarProps": [
+  {
+   "name": "image",
+   "type": "string",
+   "required": true,
+   "description": "An XPM of `size`, or null for an empty box."
+  },
+  {
+   "name": "status",
+   "type": "active | online | busy | away | offline",
+   "description": "Shows a status dot, drawn with `statusDot`. Leave it out for none."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "required": true,
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "required": true,
+   "description": "Top edge."
+  },
+  {
+   "name": "size",
+   "type": "number",
+   "default": "grid.avatar.size",
+   "description": "The empty box's size. An image keeps its own size."
+  },
+  {
+   "name": "radius",
+   "type": "number",
+   "default": "0",
+   "description": "Corner radius: the empty box's, or a mask over the image's corners."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.empty",
+   "description": "The empty box's color."
+  },
+  {
+   "name": "statusSize",
+   "type": "StatusDotSize",
+   "default": "small under 12 px, else regular",
+   "description": "The dot's size. By default by the avatar's size."
+  },
+  {
+   "name": "statusCorner",
+   "type": "Corner",
+   "default": "Corner.bottomRight",
+   "description": "The dot's corner."
+  },
+  {
+   "name": "statusColor",
+   "type": "string",
+   "default": "the status's color",
+   "description": "The small dot's color. By default the status's color in the theme."
+  },
+  {
+   "name": "outlineColor",
+   "type": "string",
+   "default": "color.background",
+   "description": "The small dot's outline."
+  },
+  {
+   "name": "maskColor",
+   "type": "string",
+   "default": "color.background",
+   "description": "The corner mask's color: the background around the avatar."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "AvatarRowProps": [
+  {
+   "name": "x",
+   "type": "number",
+   "default": "grid.text.x",
+   "description": "Where the row starts: its left edge, or its right edge with `align: Align.end`."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "grid.avatar.y",
+   "description": "Top edge."
+  },
+  {
+   "name": "size",
+   "type": "number",
+   "default": "grid.avatar.size",
+   "description": "Size of empty boxes. Images keep their own size, and the row is laid out by the largest."
+  },
+  {
+   "name": "gap",
+   "type": "number",
+   "default": "grid.avatar.gap",
+   "description": "Space between avatars."
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "default": "grid.avatar.max",
+   "description": "Most avatars shown."
+  },
+  {
+   "name": "align",
+   "type": "start | end",
+   "default": "Align.start",
+   "description": "`Align.start` grows right from `x`, `Align.end` grows left from it."
+  },
+  {
+   "name": "radius",
+   "type": "number",
+   "default": "0",
+   "description": "Each avatar's corner radius."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  },
+  {
+   "name": "avatars",
+   "type": "AvatarData[]",
+   "required": true,
+   "description": "The avatars, in order."
+  }
+ ],
+ "AvatarRowSkeletonProps": [
+  {
+   "name": "x",
+   "type": "number",
+   "default": "grid.text.x",
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "grid.avatar.y",
+   "description": "Top edge."
+  },
+  {
+   "name": "size",
+   "type": "number",
+   "default": "skeletonTheme.sizes.avatar[0]",
+   "description": "Each placeholder's size; match it to your avatars."
+  },
+  {
+   "name": "gap",
+   "type": "number",
+   "default": "grid.avatar.gap",
+   "description": "Gap."
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "default": "grid.avatar.max",
+   "description": "Max."
+  },
+  {
+   "name": "align",
+   "type": "start | end",
+   "default": "Align.start",
+   "description": "Alignment."
+  },
+  {
+   "name": "radius",
+   "type": "number",
+   "default": "0",
+   "description": "Radius."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  },
+  {
+   "name": "count",
+   "type": "number",
+   "required": true,
+   "description": "How many placeholders."
+  }
+ ],
+ "AvatarStackProps": [
+  {
+   "name": "x",
+   "type": "number",
+   "default": "grid.text.x",
+   "description": "Where the stack starts: its left edge, or its right edge with `align: Align.end`."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "grid.avatar.y",
+   "description": "Top edge."
+  },
+  {
+   "name": "align",
+   "type": "start | end",
+   "default": "Align.start",
+   "description": "`Align.start` grows right from `x`, `Align.end` grows left from it."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  },
+  {
+   "name": "size",
+   "type": "number",
+   "default": "grid.avatar.size",
+   "description": "Size of empty boxes. Images keep their own size, and the stack is laid out by the largest."
+  },
+  {
+   "name": "radius",
+   "type": "number",
+   "default": "0",
+   "description": "Each avatar's corner radius."
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "default": "4",
+   "description": "Most avatars shown; the rest become `+N`."
+  },
+  {
+   "name": "avatars",
+   "type": "AvatarData[]",
+   "required": true,
+   "description": "The avatars, in order."
+  },
+  {
+   "name": "overlap",
+   "type": "number",
+   "default": "a third of the avatar",
+   "description": "How much each avatar covers the next, in px. By default a third of it."
+  },
+  {
+   "name": "ringWidth",
+   "type": "number",
+   "default": "1",
+   "description": "The ring cutting each avatar from the one under it."
+  },
+  {
+   "name": "ringColor",
+   "type": "string",
+   "default": "color.background",
+   "description": "The ring's color: the background."
+  },
+  {
+   "name": "front",
+   "type": "start | end",
+   "default": "Align.start",
+   "description": "Which end is on top: `Align.start` the first avatar, `Align.end` the last."
+  },
+  {
+   "name": "more",
+   "type": "boolean",
+   "default": "true",
+   "description": "Show `+N` for the avatars past `max`."
+  },
+  {
+   "name": "moreFont",
+   "type": "DeviceFont",
+   "default": "typography.body",
+   "description": "The `+N` font."
+  },
+  {
+   "name": "moreColor",
+   "type": "string",
+   "default": "color.muted",
+   "description": "The `+N` color."
+  },
+  {
+   "name": "moreGap",
+   "type": "number",
+   "default": "2",
+   "description": "Space before the `+N`."
+  },
+  {
+   "name": "moreOffset",
+   "type": "Offset",
+   "description": "Nudges the `+N` from where it's centered."
+  }
+ ],
+ "BigTextProps": [
+  {
+   "name": "text",
+   "type": "string",
+   "required": true,
+   "description": "The text."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "0",
+   "description": "Where the text is anchored, by `align`."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "0",
+   "description": "Top of the capitals."
+  },
+  {
+   "name": "scale",
+   "type": "number",
+   "default": "1",
+   "description": "How many pixels each pixel of the font becomes."
+  },
+  {
+   "name": "align",
+   "type": "Align",
+   "default": "Align.start",
+   "description": "`Align.start` grows right from `x`, `Align.center` centers on it, `Align.end` grows left."
+  },
+  {
+   "name": "spacing",
+   "type": "number",
+   "description": "Pixels between letters. By default the font's own spacing, scaled."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "The letters' color."
+  },
+  {
+   "name": "outlineColor",
+   "type": "string",
+   "description": "Draws a 1 px outline around the letters in this color. Leave it out for none."
+  },
+  {
+   "name": "side",
+   "type": "Side",
+   "default": "Side.front",
+   "description": "The front display or the back one."
+  },
+  {
+   "name": "offset",
+   "type": "Offset",
+   "description": "Moves the whole text."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "FitTextProps": [
+  {
+   "name": "text",
+   "type": "string",
+   "required": true,
+   "description": "The text."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "0",
+   "description": "Left edge."
+  },
+  {
+   "name": "baseline",
+   "type": "number",
+   "required": true,
+   "description": "Where the capitals end."
+  },
+  {
+   "name": "width",
+   "type": "number",
+   "required": true,
+   "description": "The room the text has."
+  },
+  {
+   "name": "fonts",
+   "type": "DeviceFont[]",
+   "default": "extra large, bold, small, tiny",
+   "description": "Fonts to try, biggest first."
+  },
+  {
+   "name": "align",
+   "type": "Align",
+   "default": "Align.start",
+   "description": "Where the text sits within `width`."
+  },
+  {
+   "name": "ellipsis",
+   "type": "string",
+   "default": "\"..\"",
+   "description": "Ends text that was cut."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "Color."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "LegendProps": [
+  {
+   "name": "items",
+   "type": "LegendItem[]",
+   "required": true,
+   "description": "The names, each with an optional color."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "0",
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "0",
+   "description": "Top edge."
+  },
+  {
+   "name": "orientation",
+   "type": "Orientation",
+   "default": "Orientation.horizontal",
+   "description": "Items in a row, or one under another."
+  },
+  {
+   "name": "swatch",
+   "type": "number",
+   "default": "3",
+   "description": "The squares' size."
+  },
+  {
+   "name": "gap",
+   "type": "number",
+   "default": "2",
+   "description": "Space between a square and its name."
+  },
+  {
+   "name": "itemGap",
+   "type": "number",
+   "default": "4",
+   "description": "Space between items in a row."
+  },
+  {
+   "name": "lineStep",
+   "type": "number",
+   "description": "From one item's top to the next, in a column."
+  },
+  {
+   "name": "font",
+   "type": "DeviceFont",
+   "default": "Font.tiny",
+   "description": "Font."
+  },
+  {
+   "name": "colors",
+   "type": "string[]",
+   "default": "chart",
+   "description": "Colors for items without their own, in turn."
+  },
+  {
+   "name": "textColor",
+   "type": "string",
+   "default": "color.muted",
+   "description": "The names' color."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "DividerProps": [
+  {
+   "name": "x",
+   "type": "number",
+   "required": true,
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "required": true,
+   "description": "Top edge."
+  },
+  {
+   "name": "length",
+   "type": "number",
+   "required": true,
+   "description": "Length."
+  },
+  {
+   "name": "orientation",
+   "type": "Orientation",
+   "default": "Orientation.horizontal",
+   "description": "Direction."
+  },
+  {
+   "name": "thickness",
+   "type": "number",
+   "default": "1",
+   "description": "Thickness."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "withAlpha(color.foreground, 0.25)",
+   "description": "Color."
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "description": "A label in the middle of a horizontal divider; the line stops `gap` px either side of it."
+  },
+  {
+   "name": "font",
+   "type": "DeviceFont",
+   "default": "typography.body",
+   "description": "Font."
+  },
+  {
+   "name": "labelColor",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "Label color."
+  },
+  {
+   "name": "gap",
+   "type": "number",
+   "default": "4",
+   "description": "Gap."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer"
+  },
+  {
+   "name": "labelOffset",
+   "type": "Offset",
+   "description": "Nudges the label from the middle of the line."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "ScrollArrowsProps": [
+  {
+   "name": "index",
+   "type": "number",
+   "required": true,
+   "description": "The current position."
+  },
+  {
+   "name": "count",
+   "type": "number",
+   "required": true,
+   "description": "How many there are."
+  },
+  {
+   "name": "orientation",
+   "type": "Orientation",
+   "default": "Orientation.vertical",
+   "description": "`Orientation.vertical`: ▲ and ▼ in a column at `x`, from `start` to `end` (rows). `Orientation.horizontal`: ◀ and ▶ on a row at `y`, from `start` to `end` (columns)"
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "grid.arrows.x",
+   "description": "The column of vertical arrows' tips"
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "Math.floor(grid.height / 2)",
+   "description": "The row of horizontal arrows' tips"
+  },
+  {
+   "name": "start",
+   "type": "number",
+   "default": "1",
+   "description": "The first row (or column) the arrows use"
+  },
+  {
+   "name": "end",
+   "type": "number",
+   "default": "height (or width) - 2",
+   "description": "The last row (or column)"
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.muted",
+   "description": "Color."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.chrome",
+   "description": "Layer"
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "ClockProps": [
+  {
+   "name": "time",
+   "type": "Date",
+   "required": true,
+   "description": "The time to show, formatted by busy-lib's `formatTime`."
+  },
+  {
+   "name": "hour12",
+   "type": "boolean",
+   "default": "false",
+   "description": "12-hour clock: no leading zero, and AM or PM after the time."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "required": true,
+   "description": "Where the clock is anchored, by `align`."
+  },
+  {
+   "name": "baseline",
+   "type": "number",
+   "required": true,
+   "description": "The row the capitals' bottoms sit on."
+  },
+  {
+   "name": "align",
+   "type": "Align",
+   "default": "Align.start",
+   "description": "Alignment."
+  },
+  {
+   "name": "colonOn",
+   "type": "boolean",
+   "default": "true",
+   "description": "Show the colon, or its dim color"
+  },
+  {
+   "name": "font",
+   "type": "DeviceFont",
+   "default": "typography.title",
+   "description": "Font."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "Color."
+  },
+  {
+   "name": "colonOffColor",
+   "type": "string",
+   "default": "withAlpha(color, 0.2)",
+   "description": "The colon when off"
+  },
+  {
+   "name": "suffixFont",
+   "type": "DeviceFont",
+   "default": "typography.body",
+   "description": "Suffix font."
+  },
+  {
+   "name": "suffixColor",
+   "type": "string",
+   "default": "color.muted",
+   "description": "Suffix color."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer"
+  },
+  {
+   "name": "suffixOffset",
+   "type": "Offset",
+   "description": "Nudges the suffix from its place on the baseline."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "PictureProps": [
+  {
+   "name": "picture",
+   "type": "Picture",
+   "required": true,
+   "description": "What to show."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "grid.picture.x",
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "grid.picture.y",
+   "description": "Top edge."
+  },
+  {
+   "name": "size",
+   "type": "number",
+   "default": "grid.picture.size",
+   "description": "The empty box's size. An image keeps its own size."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.empty",
+   "description": "The empty box's color"
+  },
+  {
+   "name": "radius",
+   "type": "number",
+   "default": "0",
+   "description": "Corner radius: the empty box's, or a mask over an image's corners."
+  },
+  {
+   "name": "maskColor",
+   "type": "string",
+   "default": "color.background",
+   "description": "The corner mask's color: the background around the picture."
+  },
+  {
+   "name": "status",
+   "type": "active | online | busy | away | offline",
+   "description": "Shows a status dot, drawn with `statusDot`. Leave it out for none."
+  },
+  {
+   "name": "statusSize",
+   "type": "StatusDotSize",
+   "default": "small under 12 px, else regular",
+   "description": "The dot's size. By default by the picture's size."
+  },
+  {
+   "name": "statusCorner",
+   "type": "Corner",
+   "default": "Corner.bottomRight",
+   "description": "The dot's corner."
+  },
+  {
+   "name": "statusColor",
+   "type": "string",
+   "default": "the status's color",
+   "description": "The small dot's color."
+  },
+  {
+   "name": "outlineColor",
+   "type": "string",
+   "default": "color.background",
+   "description": "The small dot's outline."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.picture",
+   "description": "Layer"
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "DayTimelineProps": [
+  {
+   "name": "events",
+   "type": "TimelineEvent[]",
+   "required": true,
+   "description": "The blocks: `from`, `to` and an optional `color`, in the same units as `start` and `end`."
+  },
+  {
+   "name": "now",
+   "type": "number",
+   "description": "Where the now line is. Leave it out for none."
+  },
+  {
+   "name": "start",
+   "type": "number",
+   "default": "0",
+   "description": "The strip's left end, in any unit: hours, minutes, timestamps."
+  },
+  {
+   "name": "end",
+   "type": "number",
+   "default": "24",
+   "description": "The strip's right end."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "0",
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "12, the bottom four rows",
+   "description": "Top edge."
+  },
+  {
+   "name": "width",
+   "type": "number",
+   "default": "grid.width",
+   "description": "Width."
+  },
+  {
+   "name": "height",
+   "type": "number",
+   "default": "4",
+   "description": "Height."
+  },
+  {
+   "name": "every",
+   "type": "number",
+   "default": "3",
+   "description": "A tick every so many units. 0 for none."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.info",
+   "description": "Events' color when they have none."
+  },
+  {
+   "name": "trackColor",
+   "type": "string",
+   "default": "color.track",
+   "description": "The empty strip."
+  },
+  {
+   "name": "nowColor",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "The now line."
+  },
+  {
+   "name": "tickColor",
+   "type": "string",
+   "default": "color.muted",
+   "description": "The ticks along the bottom row."
+  },
+  {
+   "name": "pastColor",
+   "type": "string",
+   "description": "The strip before now. Leave it out to keep the track."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "BarChartProps": [
+  {
+   "name": "values",
+   "type": "(number | number[])[]",
+   "required": true,
+   "description": "One number per bar, or an array to stack or group its parts."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "required": true,
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "required": true,
+   "description": "The chart's top; bars grow up from `y + height`."
+  },
+  {
+   "name": "height",
+   "type": "number",
+   "required": true,
+   "description": "The longest bar's length: up when vertical, right when horizontal."
+  },
+  {
+   "name": "orientation",
+   "type": "Orientation",
+   "default": "Orientation.vertical",
+   "description": "Bars up from the bottom, or right from the left."
+  },
+  {
+   "name": "layout",
+   "type": "BarLayout",
+   "default": "BarLayout.stacked",
+   "description": "Parts of a bar stacked on each other, or side by side."
+  },
+  {
+   "name": "barWidth",
+   "type": "number",
+   "default": "2",
+   "description": "Bar width."
+  },
+  {
+   "name": "gap",
+   "type": "number",
+   "default": "1",
+   "description": "Gap."
+  },
+  {
+   "name": "groupGap",
+   "type": "number",
+   "default": "0",
+   "description": "Space between the parts of a grouped bar."
+  },
+  {
+   "name": "radius",
+   "type": "number",
+   "default": "0",
+   "description": "Each bar's corner radius."
+  },
+  {
+   "name": "color",
+   "type": "string | ((value: number, index: number) => string)",
+   "default": "color.success",
+   "description": "One color, or one per value"
+  },
+  {
+   "name": "colors",
+   "type": "string[]",
+   "default": "chart",
+   "description": "The parts' colors, in turn."
+  },
+  {
+   "name": "negativeColor",
+   "type": "string",
+   "default": "color.error",
+   "description": "Bars below zero, when `color` is one color."
+  },
+  {
+   "name": "baselineColor",
+   "type": "string",
+   "default": "null",
+   "description": "Draws the zero line when there are values below zero."
+  },
+  {
+   "name": "min",
+   "type": "number",
+   "description": "The value at the bottom"
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "description": "The value at the top"
+  },
+  {
+   "name": "selected",
+   "type": "number",
+   "description": "The selected bar: a 1 px pin runs through the chart at its left edge."
+  },
+  {
+   "name": "pinColor",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "Pin color."
+  },
+  {
+   "name": "pinWidth",
+   "type": "number",
+   "default": "2 on even bars, 1 on odd",
+   "description": "The pin's width, centered on the bar. By default 2 on even bars and 1 on odd ones."
+  },
+  {
+   "name": "pinOffset",
+   "type": "Offset",
+   "description": "Nudges the pin from the bar's middle."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer"
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "BurstProps": [
+  {
+   "name": "t",
+   "type": "number",
+   "required": true,
+   "description": "Milliseconds since the effect started."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "36, the middle",
+   "description": "The burst's center."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "8, the middle",
+   "description": "The burst's center."
+  },
+  {
+   "name": "radius",
+   "type": "number",
+   "default": "12",
+   "description": "How far the sparks fly."
+  },
+  {
+   "name": "count",
+   "type": "number",
+   "default": "12",
+   "description": "How many sparks."
+  },
+  {
+   "name": "duration",
+   "type": "number",
+   "default": "1200",
+   "description": "How long it lasts, in milliseconds. Nothing is drawn after."
+  },
+  {
+   "name": "colors",
+   "type": "string[]",
+   "default": "PARTY",
+   "description": "The sparks' colors, in turn."
+  },
+  {
+   "name": "seed",
+   "type": "number",
+   "default": "1",
+   "description": "Changes the random spread."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.overlay",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "SparklesProps": [
+  {
+   "name": "t",
+   "type": "number",
+   "required": true,
+   "description": "Milliseconds, any clock."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "0",
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "0",
+   "description": "Top edge."
+  },
+  {
+   "name": "width",
+   "type": "number",
+   "default": "grid.width",
+   "description": "Width."
+  },
+  {
+   "name": "height",
+   "type": "number",
+   "default": "grid.height",
+   "description": "Height."
+  },
+  {
+   "name": "count",
+   "type": "number",
+   "default": "6",
+   "description": "How many sparkles at once."
+  },
+  {
+   "name": "period",
+   "type": "number",
+   "default": "900",
+   "description": "How long one sparkle lives, in milliseconds."
+  },
+  {
+   "name": "colors",
+   "type": "string[]",
+   "default": "[color.foreground, color.warning]",
+   "description": "The sparkles' colors, in turn."
+  },
+  {
+   "name": "seed",
+   "type": "number",
+   "default": "1",
+   "description": "Changes where they appear."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.overlay",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "ConfettiProps": [
+  {
+   "name": "t",
+   "type": "number",
+   "required": true,
+   "description": "Milliseconds since the effect started."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "0",
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "0",
+   "description": "Top edge."
+  },
+  {
+   "name": "width",
+   "type": "number",
+   "default": "grid.width",
+   "description": "Width."
+  },
+  {
+   "name": "height",
+   "type": "number",
+   "default": "grid.height",
+   "description": "Height."
+  },
+  {
+   "name": "count",
+   "type": "number",
+   "default": "24",
+   "description": "How many pieces."
+  },
+  {
+   "name": "duration",
+   "type": "number",
+   "default": "2000",
+   "description": "How long it lasts, in milliseconds. Nothing is drawn after."
+  },
+  {
+   "name": "colors",
+   "type": "string[]",
+   "default": "PARTY",
+   "description": "The pieces' colors, in turn."
+  },
+  {
+   "name": "seed",
+   "type": "number",
+   "default": "1",
+   "description": "Changes where the pieces fall."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.overlay",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "OdometerProps": [
+  {
+   "name": "value",
+   "type": "string | number",
+   "required": true,
+   "description": "The value now."
+  },
+  {
+   "name": "previous",
+   "type": "string | number",
+   "description": "The value it rolls from."
+  },
+  {
+   "name": "t",
+   "type": "number",
+   "default": "Infinity, done rolling",
+   "description": "Milliseconds since the value changed."
+  },
+  {
+   "name": "duration",
+   "type": "number",
+   "default": "350",
+   "description": "How long a roll takes, in milliseconds."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "required": true,
+   "description": "Where the number is anchored, by `align`."
+  },
+  {
+   "name": "baseline",
+   "type": "number",
+   "required": true,
+   "description": "Where the capitals end."
+  },
+  {
+   "name": "align",
+   "type": "Align",
+   "default": "Align.start",
+   "description": "Alignment."
+  },
+  {
+   "name": "gap",
+   "type": "number",
+   "default": "2",
+   "description": "Space between the old digit and the new one as they roll."
+  },
+  {
+   "name": "font",
+   "type": "DeviceFont",
+   "default": "typography.title",
+   "description": "Font."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "Color."
+  },
+  {
+   "name": "maskColor",
+   "type": "string",
+   "default": "color.background",
+   "description": "The masks that hide rolling digits: the color behind."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "BoxProps": [
+  {
+   "name": "x",
+   "type": "number",
+   "required": true,
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "required": true,
+   "description": "Top edge."
+  },
+  {
+   "name": "width",
+   "type": "number",
+   "required": true,
+   "description": "Width."
+  },
+  {
+   "name": "height",
+   "type": "number",
+   "required": true,
+   "description": "Height."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.empty",
+   "description": "Color."
+  },
+  {
+   "name": "to",
+   "type": "string",
+   "description": "The second color of a gradient."
+  },
+  {
+   "name": "fill",
+   "type": "Fill",
+   "default": "to ? Fill.horizontal : Fill.solid",
+   "description": "Fill."
+  },
+  {
+   "name": "borderWidth",
+   "type": "number",
+   "default": "0",
+   "description": "Outline width"
+  },
+  {
+   "name": "borderColor",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "Border color."
+  },
+  {
+   "name": "radius",
+   "type": "number",
+   "default": "0",
+   "description": "Corner radius; the firmware anti-aliases it"
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer"
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "WheelPickerProps": [
+  {
+   "name": "items",
+   "type": "WheelItem[]",
+   "required": true,
+   "description": "The items."
+  },
+  {
+   "name": "index",
+   "type": "number",
+   "required": true,
+   "description": "The current position."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "1",
+   "description": "The column's left edge"
+  },
+  {
+   "name": "width",
+   "type": "number",
+   "default": "34",
+   "description": "The column's width, for `align`"
+  },
+  {
+   "name": "align",
+   "type": "Align",
+   "default": "Align.start",
+   "description": "Labels in the column"
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "centered on the display",
+   "description": "The selected row's capitals' top"
+  },
+  {
+   "name": "step",
+   "type": "number",
+   "default": "7",
+   "description": "Rows apart"
+  },
+  {
+   "name": "around",
+   "type": "number",
+   "default": "1",
+   "description": "Neighbours shown on each side"
+  },
+  {
+   "name": "prefixWidth",
+   "type": "number",
+   "default": "the widest prefix",
+   "description": "Width of a column of prefixes, right-aligned before the labels: \"9\" and \"10\" before \"Mon\" and \"Tue\""
+  },
+  {
+   "name": "prefixGap",
+   "type": "number",
+   "default": "1",
+   "description": "Space between a prefix and its label"
+  },
+  {
+   "name": "font",
+   "type": "DeviceFont",
+   "default": "typography.body",
+   "description": "Font."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "The selected item"
+  },
+  {
+   "name": "dimColor",
+   "type": "string",
+   "default": "\"#808080FF\"",
+   "description": "The others"
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer"
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "HeatmapProps": [
+  {
+   "name": "values",
+   "type": "number[][]",
+   "required": true,
+   "description": "Levels by column, then row: `values[week][day]`, each from 0 to `colors.length - 1`."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "required": true,
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "required": true,
+   "description": "Top edge."
+  },
+  {
+   "name": "cellWidth",
+   "type": "number",
+   "default": "2",
+   "description": "Cell width"
+  },
+  {
+   "name": "cellHeight",
+   "type": "number",
+   "default": "2",
+   "description": "Cell height"
+  },
+  {
+   "name": "gap",
+   "type": "number",
+   "default": "0",
+   "description": "Space between cells"
+  },
+  {
+   "name": "colors",
+   "type": "string[]",
+   "default": "HEATMAP_GREENS",
+   "description": "One color per level"
+  },
+  {
+   "name": "mark",
+   "type": "{ column: number; row: number; color: string; }",
+   "description": "A cell drawn on top in its own color, such as today."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer"
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "StepperProps": [
+  {
+   "name": "value",
+   "type": "string | number",
+   "required": true,
+   "description": "The number to show."
+  },
+  {
+   "name": "unit",
+   "type": "string",
+   "description": "A unit after the value, in a smaller font."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "36, the middle",
+   "description": "The center."
+  },
+  {
+   "name": "baseline",
+   "type": "number",
+   "default": "11",
+   "description": "Where the value's capitals end."
+  },
+  {
+   "name": "width",
+   "type": "number",
+   "default": "60",
+   "description": "From one arrow to the other."
+  },
+  {
+   "name": "canDecrease",
+   "type": "boolean",
+   "default": "true",
+   "description": "Whether the left arrow is lit."
+  },
+  {
+   "name": "canIncrease",
+   "type": "boolean",
+   "default": "true",
+   "description": "Whether the right arrow is lit."
+  },
+  {
+   "name": "font",
+   "type": "DeviceFont",
+   "default": "typography.title",
+   "description": "The value's font."
+  },
+  {
+   "name": "unitFont",
+   "type": "DeviceFont",
+   "default": "typography.body",
+   "description": "The unit's font."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "The value's color."
+  },
+  {
+   "name": "unitColor",
+   "type": "string",
+   "default": "color.muted",
+   "description": "The unit's color."
+  },
+  {
+   "name": "arrowColor",
+   "type": "string",
+   "default": "color.muted",
+   "description": "A lit arrow's color."
+  },
+  {
+   "name": "disabledColor",
+   "type": "string",
+   "default": "withAlpha(color.muted, 0.25)",
+   "description": "An arrow's color at the end of the range."
+  },
+  {
+   "name": "unitOffset",
+   "type": "Offset",
+   "description": "Moves the unit."
+  },
+  {
+   "name": "arrowOffset",
+   "type": "Offset",
+   "description": "Moves both arrows."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "ScrimProps": [
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.background",
+   "description": "The scrim's color, the background by default."
+  },
+  {
+   "name": "opacity",
+   "type": "number",
+   "default": "0.75",
+   "description": "How much of the screen under it is hidden, 0 to 1."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.scrim",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "BannerProps": [
+  {
+   "name": "title",
+   "type": "string",
+   "required": true,
+   "description": "The main line."
+  },
+  {
+   "name": "text",
+   "type": "string",
+   "description": "A smaller line under the title. Leave it out for none."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "default": "0",
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "default": "0",
+   "description": "Top edge."
+  },
+  {
+   "name": "width",
+   "type": "number",
+   "default": "grid.width",
+   "description": "Width."
+  },
+  {
+   "name": "height",
+   "type": "number",
+   "default": "grid.height",
+   "description": "Height."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.error",
+   "description": "The plate's color."
+  },
+  {
+   "name": "to",
+   "type": "string",
+   "description": "Fades the plate into this color, left to right."
+  },
+  {
+   "name": "radius",
+   "type": "number",
+   "default": "0",
+   "description": "Corner radius of the plate."
+  },
+  {
+   "name": "align",
+   "type": "Align",
+   "default": "Align.center",
+   "description": "Where the texts sit across the plate."
+  },
+  {
+   "name": "paddingX",
+   "type": "number",
+   "default": "2",
+   "description": "Space between the plate's sides and the texts."
+  },
+  {
+   "name": "titleFont",
+   "type": "DeviceFont",
+   "default": "typography.title",
+   "description": "The title's font."
+  },
+  {
+   "name": "font",
+   "type": "DeviceFont",
+   "default": "typography.body",
+   "description": "The text's font."
+  },
+  {
+   "name": "titleColor",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "The title's color."
+  },
+  {
+   "name": "textColor",
+   "type": "string",
+   "default": "withAlpha(color.foreground, 0.85)",
+   "description": "The text's color."
+  },
+  {
+   "name": "gap",
+   "type": "number",
+   "default": "2",
+   "description": "Space between the title and the text."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.overlay",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "ConfirmProps": [
+  {
+   "name": "question",
+   "type": "string",
+   "required": true,
+   "description": "What you ask."
+  },
+  {
+   "name": "yes",
+   "type": "string",
+   "default": "\"yes\"",
+   "description": "The answer on OK."
+  },
+  {
+   "name": "no",
+   "type": "string",
+   "default": "\"no\"",
+   "description": "The answer on Back."
+  },
+  {
+   "name": "font",
+   "type": "DeviceFont",
+   "default": "typography.body",
+   "description": "The question's font."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "The question's color."
+  },
+  {
+   "name": "scrimOpacity",
+   "type": "number",
+   "default": "0.85",
+   "description": "How much of the screen under it is hidden, 0 to 1."
+  },
+  {
+   "name": "gap",
+   "type": "number",
+   "default": "6",
+   "description": "Space between the two answers."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.overlay",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "MarqueeProps": [
+  {
+   "name": "id",
+   "type": "string",
+   "required": true,
+   "description": "The element's id."
+  },
+  {
+   "name": "text",
+   "type": "string",
+   "required": true,
+   "description": "The text."
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "required": true,
+   "description": "The box the text lives in."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "required": true,
+   "description": "Top edge."
+  },
+  {
+   "name": "width",
+   "type": "number",
+   "required": true,
+   "description": "Width."
+  },
+  {
+   "name": "t",
+   "type": "number",
+   "default": "0",
+   "description": "Milliseconds since the screen was shown; not needed with `MarqueeMode.firmware`."
+  },
+  {
+   "name": "mode",
+   "type": "MarqueeMode",
+   "default": "MarqueeMode.bounce",
+   "description": "Mode."
+  },
+  {
+   "name": "rate",
+   "type": "number",
+   "default": "900",
+   "description": "Firmware mode: speed in px a minute"
+  },
+  {
+   "name": "startDelayMs",
+   "type": "number",
+   "default": "motion.slideRestMs",
+   "description": "Firmware mode: wait before the first scroll"
+  },
+  {
+   "name": "repeatDelayMs",
+   "type": "number",
+   "default": "2200",
+   "description": "Firmware mode: wait each time the start comes back"
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.foreground",
+   "description": "Color."
+  },
+  {
+   "name": "font",
+   "type": "DeviceFont",
+   "default": "typography.body",
+   "description": "Font."
+  },
+  {
+   "name": "align",
+   "type": "Align",
+   "default": "Align.start",
+   "description": "Where text that fits sits in the box"
+  },
+  {
+   "name": "restMs",
+   "type": "number",
+   "default": "motion.slideRestMs",
+   "description": "Pause at each end"
+  },
+  {
+   "name": "stepMs",
+   "type": "number",
+   "default": "motion.slideStepMs",
+   "description": "Time per 1 px step"
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.content",
+   "description": "Layer"
+  }
+ ],
+ "MarqueeMaskProps": [
+  {
+   "name": "x",
+   "type": "number",
+   "required": true,
+   "description": "The text box's edge to mask beyond."
+  },
+  {
+   "name": "side",
+   "type": "start | end",
+   "default": "Align.start",
+   "description": "`Align.start` masks everything left of `x`; `Align.end` everything right of it"
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.background",
+   "description": "Color."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.mask",
+   "description": "Layer"
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ],
+ "OfflineBadgeProps": [
+  {
+   "name": "x",
+   "type": "number",
+   "required": true,
+   "description": "Left edge."
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "required": true,
+   "description": "Top edge."
+  },
+  {
+   "name": "size",
+   "type": "number",
+   "default": "5",
+   "description": "The cross's size."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "color.error",
+   "description": "The cross's color."
+  },
+  {
+   "name": "background",
+   "type": "string",
+   "default": "null",
+   "description": "A square behind the cross. Leave it out for none."
+  },
+  {
+   "name": "z",
+   "type": "number",
+   "default": "layer.badge",
+   "description": "Layer (z_index)."
+  },
+  {
+   "name": "key",
+   "type": "string",
+   "description": "Prefix for the element ids, to use the component twice on one screen."
+  }
+ ]
+}

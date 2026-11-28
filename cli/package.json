@@ -1,0 +1,41 @@
+{
+  "name": "busy-barback-ui",
+  "version": "0.1.0",
+  "description": "barback: brings busy-barback/ui components to your BUSY Bar app, keeps them up to date, and makes new apps.",
+  "keywords": [
+    "barback",
+    "busy-bar",
+    "busybar",
+    "cli",
+    "components"
+  ],
+  "homepage": "https://github.com/nezdemkovski/busy-barback-ui/tree/master/cli#readme",
+  "author": "nezdemkovski",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nezdemkovski/busy-barback-ui.git",
+    "directory": "cli"
+  },
+  "bin": {
+    "barback": "dist/index.js",
+    "busy-barback-ui": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "schema.json"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "bun build src/index.ts --target node --outfile dist/index.js",
+    "typecheck": "tsc",
+    "test": "bun test tests",
+    "prepublishOnly": "bun run build"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "ignorePatterns": [
+    "**/bun.lock",
+    "bun.lock",
+    "dist/**",
+    "cli/dist/**",
+    "registry.json",
+    "tools/.cache/**",
+    "www/dist/**",
+    "www/src/docs/api.json",
+    "www/src/docs/examples-check.ts"
+  ]
+}

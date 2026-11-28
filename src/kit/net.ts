@@ -1,0 +1,65 @@
+export type NetProps = {
+  idle: () => Promise<void>;
+  timeoutMs?: number;
+};
+
+export const errorText = (e: unknown) =>
+  e instanceof Error
+    ? e.message
+    : typeof e === "string"
+      ? e
+      : String((e as { message?: unknown })?.message ?? e);
+
+export function createNet({ idle, timeoutMs = 15000 }: NetProps) {
+  let chain: Promise<unknown> = Promise.resolve();
+  let busy = 0;
+  let waiting: (() => void) | null = null;
+
+  const settle = () => {
+    busy -= 1;
+    if (busy === 0 && waiting) {
+      const fn = waiting;
+      waiting = null;
+      fn();
+    }
+  };
+
+  const withTimeout = <T>(task: Promise<T>) =>
+    new Promise<T>((resolve, reject) => {
+      const t = setTimeout(() => reject(new Error("timeout")), timeoutMs);
+      task.then(
+        (v) => {
+          clearTimeout(t);
+          resolve(v);
+        },
+        (e: unknown) => {
+          clearTimeout(t);
+          reject(e);
+        },
+      );
+    });
+
+  const net = {
+    get busy() {
+      return busy > 0;
+    },
+    run<T>(task: () => Promise<T>): Promise<T> {
+      busy += 1;
+      const result = chain.then(() => idle()).then(() => withTimeout(task()));
+      chain = result.then(settle, settle);
+      return result;
+    },
+    async json<T>(url: string, init?: RequestInit): Promise<T> {
+      return net.run(async () => {
+        const res = await fetch(url, init);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return (await res.json()) as T;
+      });
+    },
+    whenIdle(fn: () => void) {
+      if (busy === 0) fn();
+      else waiting = fn;
+    },
+  };
+  return net;
+}

@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["esnext"],
+    "types": ["bun"],
+    "noUncheckedIndexedAccess": false,
+    "erasableSyntaxOnly": false
+  },
+  "include": [".", "../src/ui/lib/theme.ts"]
+}

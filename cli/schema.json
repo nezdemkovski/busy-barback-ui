@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "barback.json",
+  "description": "Where barback brings components from, and where they go in your BUSY Bar app.",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "registry": {
+      "type": "string",
+      "description": "The registry: a URL or a local busy-barback-ui checkout, with {ref} where the git ref goes.",
+      "default": "https://raw.githubusercontent.com/nezdemkovski/busy-barback-ui/{ref}"
+    },
+    "ref": {
+      "type": "string",
+      "description": "The git branch or tag to copy from. Pin a tag to update on your own schedule.",
+      "default": "master"
+    },
+    "paths": {
+      "type": "object",
+      "properties": {
+        "ui": {
+          "type": "string",
+          "description": "Where components and the core go.",
+          "default": "src/ui"
+        },
+        "kit": { "type": "string", "description": "Where the app kit goes.", "default": "src/kit" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["registry", "ref"],
+  "additionalProperties": false
+}

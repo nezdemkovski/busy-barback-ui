@@ -1,0 +1,1010 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "busy-barback-ui",
+  "homepage": "https://github.com/nezdemkovski/busy-barback-ui",
+  "items": [
+    {
+      "name": "color",
+      "type": "registry:lib",
+      "title": "Color",
+      "description": "Color helpers: alpha, mix, shade and tint.",
+      "files": [
+        {
+          "path": "src/ui/lib/color.ts",
+          "type": "registry:file",
+          "target": "src/ui/lib/color.ts"
+        }
+      ]
+    },
+    {
+      "name": "elements",
+      "type": "registry:lib",
+      "title": "Elements",
+      "description": "Text, rectangle, image and animation elements, Font, Align, Orientation and Side.",
+      "files": [
+        {
+          "path": "src/ui/lib/elements.ts",
+          "type": "registry:file",
+          "target": "src/ui/lib/elements.ts"
+        }
+      ],
+      "dependencies": [
+        "@busy-app/busy-lib@^1.1.0-rc.2"
+      ]
+    },
+    {
+      "name": "font-width",
+      "type": "registry:lib",
+      "title": "Font Width",
+      "description": "Text width, ink and capitals, measured by busy-lib. Registers small, tiny and bold, about 9 KiB of heap each; register others with registerFontMaps only when you measure them.",
+      "files": [
+        {
+          "path": "src/ui/lib/font-width.ts",
+          "type": "registry:file",
+          "target": "src/ui/lib/font-width.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements"
+      ],
+      "dependencies": [
+        "@busy-app/busy-lib@^1.1.0-rc.2"
+      ]
+    },
+    {
+      "name": "glyphs",
+      "type": "registry:lib",
+      "title": "Glyphs",
+      "description": "The extra large font's letters as pixels, for big lettering.",
+      "files": [
+        {
+          "path": "src/ui/lib/glyphs.ts",
+          "type": "registry:file",
+          "target": "src/ui/lib/glyphs.ts"
+        }
+      ]
+    },
+    {
+      "name": "mask",
+      "type": "registry:lib",
+      "title": "Mask",
+      "description": "A corner mask that rounds off an image.",
+      "files": [
+        {
+          "path": "src/ui/lib/mask.ts",
+          "type": "registry:file",
+          "target": "src/ui/lib/mask.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "screen",
+        "xpm"
+      ]
+    },
+    {
+      "name": "screen",
+      "type": "registry:lib",
+      "title": "Screen",
+      "description": "Sends only what changed and swaps screens in a single request.",
+      "files": [
+        {
+          "path": "src/ui/lib/screen.ts",
+          "type": "registry:file",
+          "target": "src/ui/lib/screen.ts"
+        }
+      ],
+      "dependencies": [
+        "@busy-app/busy-lib@^1.1.0-rc.2"
+      ]
+    },
+    {
+      "name": "theme",
+      "type": "registry:lib",
+      "title": "Theme",
+      "description": "Colors, statuses, layout, layers and motion, in one file.",
+      "files": [
+        {
+          "path": "src/ui/lib/theme.ts",
+          "type": "registry:file",
+          "target": "src/ui/lib/theme.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements"
+      ],
+      "dependencies": [
+        "@busy-app/busy-lib@^1.1.0-rc.2"
+      ]
+    },
+    {
+      "name": "xpm",
+      "type": "registry:lib",
+      "title": "Xpm",
+      "description": "A pixel canvas that becomes an XPM image: points, rectangles, lines, discs and sprites.",
+      "files": [
+        {
+          "path": "src/ui/lib/xpm.ts",
+          "type": "registry:file",
+          "target": "src/ui/lib/xpm.ts"
+        }
+      ],
+      "dependencies": [
+        "@busy-app/busy-lib@^1.1.0-rc.2"
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Small avatars: one, a row, or an overlapping stack, with an optional status dot.",
+      "files": [
+        {
+          "path": "src/ui/avatar.ts",
+          "type": "registry:file",
+          "target": "src/ui/avatar.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "font-width",
+        "mask",
+        "screen",
+        "theme",
+        "xpm",
+        "skeleton",
+        "status-dot"
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar Chart",
+      "description": "Columns, each in its own color, with a pin marking the selected one.",
+      "files": [
+        {
+          "path": "src/ui/bar-chart.ts",
+          "type": "registry:file",
+          "target": "src/ui/bar-chart.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "screen",
+        "theme"
+      ]
+    },
+    {
+      "name": "big-text",
+      "type": "registry:ui",
+      "title": "Big Text",
+      "description": "Lettering bigger than any built-in font: the extra large face, scaled up pixel for pixel.",
+      "files": [
+        {
+          "path": "src/ui/big-text.ts",
+          "type": "registry:file",
+          "target": "src/ui/big-text.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "glyphs",
+        "screen",
+        "theme",
+        "xpm"
+      ]
+    },
+    {
+      "name": "box",
+      "type": "registry:ui",
+      "title": "Box",
+      "description": "A rectangle with everything the firmware paints natively: gradients, outlines and rounded corners.",
+      "files": [
+        {
+          "path": "src/ui/box.ts",
+          "type": "registry:file",
+          "target": "src/ui/box.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "screen",
+        "theme"
+      ]
+    },
+    {
+      "name": "celebration",
+      "type": "registry:ui",
+      "title": "Celebration",
+      "description": "A burst, confetti or sparkles for a second or two.",
+      "files": [
+        {
+          "path": "src/ui/celebration.ts",
+          "type": "registry:file",
+          "target": "src/ui/celebration.ts"
+        }
+      ],
+      "registryDependencies": [
+        "color",
+        "elements",
+        "screen",
+        "theme",
+        "xpm"
+      ]
+    },
+    {
+      "name": "clock",
+      "type": "registry:ui",
+      "title": "Clock",
+      "description": "Hours and minutes with a colon between them, built so a blink resends only the colon.",
+      "files": [
+        {
+          "path": "src/ui/clock.ts",
+          "type": "registry:file",
+          "target": "src/ui/clock.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "color",
+        "font-width",
+        "screen",
+        "theme"
+      ],
+      "dependencies": [
+        "@busy-app/busy-lib@^1.1.0-rc.2"
+      ]
+    },
+    {
+      "name": "countdown",
+      "type": "registry:ui",
+      "title": "Countdown",
+      "description": "A timer the bar keeps by itself, counting down to a moment or up from one.",
+      "files": [
+        {
+          "path": "src/ui/countdown.ts",
+          "type": "registry:file",
+          "target": "src/ui/countdown.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "screen",
+        "theme"
+      ]
+    },
+    {
+      "name": "day-timeline",
+      "type": "registry:ui",
+      "title": "Day Timeline",
+      "description": "A day, or any stretch of time, as a strip: blocks for events, a line for now, ticks underneath.",
+      "files": [
+        {
+          "path": "src/ui/day-timeline.ts",
+          "type": "registry:file",
+          "target": "src/ui/day-timeline.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "screen",
+        "theme",
+        "xpm"
+      ]
+    },
+    {
+      "name": "delta",
+      "type": "registry:ui",
+      "title": "Delta",
+      "description": "An arrow and the change beside it: ▲ in green when it is up, ▼ in red when it is down.",
+      "files": [
+        {
+          "path": "src/ui/delta.ts",
+          "type": "registry:file",
+          "target": "src/ui/delta.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "font-width",
+        "screen",
+        "theme"
+      ],
+      "dependencies": [
+        "@busy-app/busy-lib@^1.1.0-rc.2"
+      ]
+    },
+    {
+      "name": "divider",
+      "type": "registry:ui",
+      "title": "Divider",
+      "description": "A hairline between groups, or a rule with a label sitting in the middle.",
+      "files": [
+        {
+          "path": "src/ui/divider.ts",
+          "type": "registry:file",
+          "target": "src/ui/divider.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "color",
+        "font-width",
+        "screen",
+        "theme"
+      ]
+    },
+    {
+      "name": "fit-text",
+      "type": "registry:ui",
+      "title": "Fit Text",
+      "description": "Text that picks the largest font it fits in, and trims itself with .. when none will do.",
+      "files": [
+        {
+          "path": "src/ui/fit-text.ts",
+          "type": "registry:file",
+          "target": "src/ui/fit-text.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "font-width",
+        "screen",
+        "theme"
+      ],
+      "dependencies": [
+        "@busy-app/busy-lib@^1.1.0-rc.2"
+      ]
+    },
+    {
+      "name": "focus-ring",
+      "type": "registry:ui",
+      "title": "Focus Ring",
+      "description": "A rounded outline that shows what is selected.",
+      "files": [
+        {
+          "path": "src/ui/focus-ring.ts",
+          "type": "registry:file",
+          "target": "src/ui/focus-ring.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "font-width",
+        "screen",
+        "theme"
+      ]
+    },
+    {
+      "name": "freshness",
+      "type": "registry:ui",
+      "title": "Freshness",
+      "description": "Fades stale data and marks data that failed to load.",
+      "files": [
+        {
+          "path": "src/ui/freshness.ts",
+          "type": "registry:file",
+          "target": "src/ui/freshness.ts"
+        }
+      ],
+      "registryDependencies": [
+        "color",
+        "elements",
+        "screen",
+        "theme",
+        "xpm"
+      ]
+    },
+    {
+      "name": "heatmap",
+      "type": "registry:ui",
+      "title": "Heatmap",
+      "description": "A grid of cells shaded by level, drawn as a single element.",
+      "files": [
+        {
+          "path": "src/ui/heatmap.ts",
+          "type": "registry:file",
+          "target": "src/ui/heatmap.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "screen",
+        "theme",
+        "xpm"
+      ]
+    },
+    {
+      "name": "key-hint",
+      "type": "registry:ui",
+      "title": "Key Hint",
+      "description": "Names a button on a small plate and says what pressing it does.",
+      "files": [
+        {
+          "path": "src/ui/key-hint.ts",
+          "type": "registry:file",
+          "target": "src/ui/key-hint.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "font-width",
+        "screen",
+        "theme"
+      ]
+    },
+    {
+      "name": "legend",
+      "type": "registry:ui",
+      "title": "Legend",
+      "description": "Colored squares with names for the series of a chart.",
+      "files": [
+        {
+          "path": "src/ui/legend.ts",
+          "type": "registry:file",
+          "target": "src/ui/legend.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "font-width",
+        "screen",
+        "theme"
+      ]
+    },
+    {
+      "name": "loader",
+      "type": "registry:ui",
+      "title": "Loader",
+      "description": "The firmware's own spinner with a word beside it, matching what the bar shows while an app starts.",
+      "files": [
+        {
+          "path": "src/ui/loader.ts",
+          "type": "registry:file",
+          "target": "src/ui/loader.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "font-width",
+        "screen",
+        "theme"
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:ui",
+      "title": "Marquee",
+      "description": "Text too long for its box, slid along by your app or handed to the firmware to scroll.",
+      "files": [
+        {
+          "path": "src/ui/marquee.ts",
+          "type": "registry:file",
+          "target": "src/ui/marquee.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "font-width",
+        "screen",
+        "theme"
+      ]
+    },
+    {
+      "name": "odometer",
+      "type": "registry:ui",
+      "title": "Odometer",
+      "description": "Digits that roll into a new value, each changed one sliding up from below.",
+      "files": [
+        {
+          "path": "src/ui/odometer.ts",
+          "type": "registry:file",
+          "target": "src/ui/odometer.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "font-width",
+        "screen",
+        "theme"
+      ]
+    },
+    {
+      "name": "overlay",
+      "type": "registry:ui",
+      "title": "Overlay",
+      "description": "Things that sit on top: a banner, a scrim that dims what is beneath, and a yes-or-no question.",
+      "files": [
+        {
+          "path": "src/ui/overlay.ts",
+          "type": "registry:file",
+          "target": "src/ui/overlay.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "color",
+        "font-width",
+        "screen",
+        "theme",
+        "key-hint"
+      ]
+    },
+    {
+      "name": "pager",
+      "type": "registry:ui",
+      "title": "Pager",
+      "description": "Pips for pages or steps, or a segmented bar that fills up to where you are.",
+      "files": [
+        {
+          "path": "src/ui/pager.ts",
+          "type": "registry:file",
+          "target": "src/ui/pager.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "color",
+        "screen",
+        "theme"
+      ]
+    },
+    {
+      "name": "picture",
+      "type": "registry:ui",
+      "title": "Picture",
+      "description": "The square on the left: an image, an animation, a skeleton while loading, or an empty box.",
+      "files": [
+        {
+          "path": "src/ui/picture.ts",
+          "type": "registry:file",
+          "target": "src/ui/picture.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "mask",
+        "xpm",
+        "screen",
+        "theme",
+        "skeleton",
+        "status-dot"
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A bar that fills: thin or framed, across or upright, reversed or in a gradient.",
+      "files": [
+        {
+          "path": "src/ui/progress.ts",
+          "type": "registry:file",
+          "target": "src/ui/progress.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "screen",
+        "theme"
+      ],
+      "dependencies": [
+        "@busy-app/busy-lib@^1.1.0-rc.2"
+      ]
+    },
+    {
+      "name": "ring",
+      "type": "registry:ui",
+      "title": "Ring",
+      "description": "A ring that fills toward a value, and a pie or donut split into a few parts.",
+      "files": [
+        {
+          "path": "src/ui/ring.ts",
+          "type": "registry:file",
+          "target": "src/ui/ring.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "font-width",
+        "screen",
+        "theme",
+        "xpm"
+      ]
+    },
+    {
+      "name": "scroll",
+      "type": "registry:ui",
+      "title": "Scroll",
+      "description": "A position that stops at both ends, plus the arrows hinting there is more.",
+      "files": [
+        {
+          "path": "src/ui/scroll.ts",
+          "type": "registry:file",
+          "target": "src/ui/scroll.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "screen",
+        "theme"
+      ]
+    },
+    {
+      "name": "segmented",
+      "type": "registry:ui",
+      "title": "Segmented",
+      "description": "A row of options with one chosen, marked by a plate, a ring or an underline.",
+      "files": [
+        {
+          "path": "src/ui/segmented.ts",
+          "type": "registry:file",
+          "target": "src/ui/segmented.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "color",
+        "font-width",
+        "screen",
+        "theme"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A pulsing placeholder for loading content, shaped like what it stands in for.",
+      "files": [
+        {
+          "path": "src/ui/skeleton.ts",
+          "type": "registry:file",
+          "target": "src/ui/skeleton.ts"
+        },
+        {
+          "path": "src/animations/skeleton_picture.anim",
+          "type": "registry:file",
+          "target": "src/animations/skeleton_picture.anim"
+        },
+        {
+          "path": "src/animations/skeleton_line_long.anim",
+          "type": "registry:file",
+          "target": "src/animations/skeleton_line_long.anim"
+        },
+        {
+          "path": "src/animations/skeleton_line_short.anim",
+          "type": "registry:file",
+          "target": "src/animations/skeleton_line_short.anim"
+        },
+        {
+          "path": "src/animations/skeleton_avatar.anim",
+          "type": "registry:file",
+          "target": "src/animations/skeleton_avatar.anim"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "color",
+        "mask",
+        "screen",
+        "theme"
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "A line chart with a soft area underneath, packed into a single element.",
+      "files": [
+        {
+          "path": "src/ui/sparkline.ts",
+          "type": "registry:file",
+          "target": "src/ui/sparkline.ts"
+        }
+      ],
+      "registryDependencies": [
+        "color",
+        "elements",
+        "screen",
+        "theme",
+        "xpm"
+      ]
+    },
+    {
+      "name": "sprite",
+      "type": "registry:ui",
+      "title": "Sprite",
+      "description": "Pixel art drawn from a palette and rows of letters, with frames and a mirror for walking both ways.",
+      "files": [
+        {
+          "path": "src/ui/sprite.ts",
+          "type": "registry:file",
+          "target": "src/ui/sprite.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "screen",
+        "theme",
+        "xpm"
+      ]
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:ui",
+      "title": "Status Dot",
+      "description": "A status dot: small and outlined, or regular and pulsing.",
+      "files": [
+        {
+          "path": "src/ui/status-dot.ts",
+          "type": "registry:file",
+          "target": "src/ui/status-dot.ts"
+        },
+        {
+          "path": "src/animations/dot_active.anim",
+          "type": "registry:file",
+          "target": "src/animations/dot_active.anim"
+        },
+        {
+          "path": "src/animations/dot_online.anim",
+          "type": "registry:file",
+          "target": "src/animations/dot_online.anim"
+        },
+        {
+          "path": "src/animations/dot_busy.anim",
+          "type": "registry:file",
+          "target": "src/animations/dot_busy.anim"
+        },
+        {
+          "path": "src/animations/dot_away.anim",
+          "type": "registry:file",
+          "target": "src/animations/dot_away.anim"
+        },
+        {
+          "path": "src/animations/dot_offline.anim",
+          "type": "registry:file",
+          "target": "src/animations/dot_offline.anim"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "screen",
+        "theme"
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "A number you dial up and down with the wheel, with arrows that fade at the limits.",
+      "files": [
+        {
+          "path": "src/ui/stepper.ts",
+          "type": "registry:file",
+          "target": "src/ui/stepper.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "color",
+        "font-width",
+        "screen",
+        "theme",
+        "text-run"
+      ]
+    },
+    {
+      "name": "tag",
+      "type": "registry:ui",
+      "title": "Tag",
+      "description": "A short label on a tinted plate, centered on its letters.",
+      "files": [
+        {
+          "path": "src/ui/tag.ts",
+          "type": "registry:file",
+          "target": "src/ui/tag.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "color",
+        "font-width",
+        "screen",
+        "theme"
+      ]
+    },
+    {
+      "name": "text-block",
+      "type": "registry:ui",
+      "title": "Text Block",
+      "description": "Longer text, wrapped to fit and shown a few lines at a time while the wheel scrolls.",
+      "files": [
+        {
+          "path": "src/ui/text-block.ts",
+          "type": "registry:file",
+          "target": "src/ui/text-block.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "font-width",
+        "screen",
+        "theme"
+      ]
+    },
+    {
+      "name": "text-run",
+      "type": "registry:ui",
+      "title": "Text Run",
+      "description": "Several texts on one baseline in different fonts: a value with its unit, a time with its suffix.",
+      "files": [
+        {
+          "path": "src/ui/text-run.ts",
+          "type": "registry:file",
+          "target": "src/ui/text-run.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "font-width",
+        "screen",
+        "theme"
+      ]
+    },
+    {
+      "name": "wheel-picker",
+      "type": "registry:ui",
+      "title": "Wheel Picker",
+      "description": "A list that turns like a drum under the wheel: the chosen item in the middle, its neighbours fading out.",
+      "files": [
+        {
+          "path": "src/ui/wheel-picker.ts",
+          "type": "registry:file",
+          "target": "src/ui/wheel-picker.ts"
+        }
+      ],
+      "registryDependencies": [
+        "elements",
+        "font-width",
+        "screen",
+        "theme"
+      ]
+    },
+    {
+      "name": "kit-app",
+      "type": "registry:lib",
+      "title": "Kit App",
+      "description": "Your app's lifecycle in one place: buttons and the wheel, timers that end with the app, and a clean exit on Back.",
+      "files": [
+        {
+          "path": "src/kit/app.ts",
+          "type": "registry:file",
+          "target": "src/kit/app.ts"
+        }
+      ],
+      "registryDependencies": [
+        "screen"
+      ]
+    },
+    {
+      "name": "kit-format",
+      "type": "registry:lib",
+      "title": "Kit Format",
+      "description": "Numbers and times for a small display: 1.2k, 1,234, 02:05, 1h 20m, 5m.",
+      "files": [
+        {
+          "path": "src/kit/format.ts",
+          "type": "registry:file",
+          "target": "src/kit/format.ts"
+        }
+      ]
+    },
+    {
+      "name": "kit-nav",
+      "type": "registry:lib",
+      "title": "Kit Nav",
+      "description": "Tabs on Start, positions on the wheel, OK to open, Back to close.",
+      "files": [
+        {
+          "path": "src/kit/nav.ts",
+          "type": "registry:file",
+          "target": "src/kit/nav.ts"
+        }
+      ],
+      "registryDependencies": [
+        "kit-app"
+      ]
+    },
+    {
+      "name": "kit-net",
+      "type": "registry:lib",
+      "title": "Kit Net",
+      "description": "Network requests one at a time, after the screen is idle, each with a timeout.",
+      "files": [
+        {
+          "path": "src/kit/net.ts",
+          "type": "registry:file",
+          "target": "src/kit/net.ts"
+        }
+      ]
+    },
+    {
+      "name": "kit-poll",
+      "type": "registry:lib",
+      "title": "Kit Poll",
+      "description": "Refreshes only what is on screen, and backs off when things fail.",
+      "files": [
+        {
+          "path": "src/kit/poll.ts",
+          "type": "registry:file",
+          "target": "src/kit/poll.ts"
+        }
+      ],
+      "registryDependencies": [
+        "kit-app"
+      ]
+    },
+    {
+      "name": "kit-settings",
+      "type": "registry:lib",
+      "title": "Kit Settings",
+      "description": "Your app's settings, typed and with fallbacks.",
+      "files": [
+        {
+          "path": "src/kit/settings.ts",
+          "type": "registry:file",
+          "target": "src/kit/settings.ts"
+        }
+      ]
+    },
+    {
+      "name": "kit-store",
+      "type": "registry:lib",
+      "title": "Kit Store",
+      "description": "Small values that survive a restart, each with an age.",
+      "files": [
+        {
+          "path": "src/kit/store.ts",
+          "type": "registry:file",
+          "target": "src/kit/store.ts"
+        }
+      ]
+    },
+    {
+      "name": "anims",
+      "type": "registry:file",
+      "title": "Animation builder",
+      "description": "Builds .anim files from TypeScript drawings, with recipes for skeletons and status dots.",
+      "files": [
+        {
+          "path": "tools/anims/build.ts",
+          "type": "registry:file",
+          "target": "tools/anims/build.ts"
+        },
+        {
+          "path": "tools/anims/canvas.ts",
+          "type": "registry:file",
+          "target": "tools/anims/canvas.ts"
+        },
+        {
+          "path": "tools/anims/index.ts",
+          "type": "registry:file",
+          "target": "tools/anims/index.ts"
+        },
+        {
+          "path": "tools/anims/skeleton.ts",
+          "type": "registry:file",
+          "target": "tools/anims/skeleton.ts"
+        },
+        {
+          "path": "tools/anims/status-dot.ts",
+          "type": "registry:file",
+          "target": "tools/anims/status-dot.ts"
+        }
+      ],
+      "registryDependencies": [
+        "theme"
+      ]
+    }
+  ]
+}
