@@ -55,7 +55,7 @@ const same = (a: ArrayLike<number>, b: ArrayLike<number>) => {
 };
 const matches = () =>
   frames.map(([t, real]) => {
-    for (let dt = -120; dt <= 60; dt += 5)
+    for (let dt = -120; dt <= 300; dt += 5)
       if (same(real, render(els, { t: Math.max(0, t + dt) }))) return dt;
     return null;
   });

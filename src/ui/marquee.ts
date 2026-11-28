@@ -47,7 +47,7 @@ export function marquee({
   width,
   t = 0,
   mode = MarqueeMode.bounce,
-  rate = 900,
+  rate = 240,
   startDelayMs = motion.slideRestMs,
   repeatDelayMs = 2200,
   color = colors.foreground,

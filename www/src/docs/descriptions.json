@@ -220,7 +220,7 @@
   "MarqueeMaskProps.z": "Layer",
   "MarqueeProps.align": "Where text that fits sits in the box",
   "MarqueeProps.id": "The element's id.",
-  "MarqueeProps.rate": "Firmware mode: speed in px a minute",
+  "MarqueeProps.rate": "Firmware mode: speed in px a minute. 240 is 4 px a second, slow enough to read, as BUSY asks",
   "MarqueeProps.repeatDelayMs": "Firmware mode: wait each time the start comes back",
   "MarqueeProps.restMs": "Pause at each end",
   "MarqueeProps.startDelayMs": "Firmware mode: wait before the first scroll",

@@ -3500,8 +3500,8 @@
   {
    "name": "rate",
    "type": "number",
-   "default": "900",
-   "description": "Firmware mode: speed in px a minute"
+   "default": "240",
+   "description": "Firmware mode: speed in px a minute. 240 is 4 px a second, slow enough to read, as BUSY asks"
   },
   {
    "name": "startDelayMs",
