@@ -1,8 +1,11 @@
 import { describe, expect, mock, test } from "bun:test";
 
+const sent: { draw?: { id: string; x?: number }[]; clear?: string[] }[] = [];
 mock.module("@busy-app/busy-lib", () => ({
-  displayDraw: async () => ({}),
-  displayClear: async () => ({}),
+  displayDraw: async (_c: unknown, p: { elements: { id: string; x?: number }[] }) =>
+    void sent.push({ draw: p.elements }),
+  displayClear: async (_c: unknown, p: { element_ids?: string[] }) =>
+    void sent.push({ clear: p.element_ids ?? [] }),
 }));
 import { createApp, Key, Press, type InputEvent } from "../src/kit/app";
 import { createNav } from "../src/kit/nav";
@@ -10,6 +13,7 @@ import { createNet } from "../src/kit/net";
 import { createPoller } from "../src/kit/poll";
 import { readSettings, setting } from "../src/kit/settings";
 import { cached, keep, keepCached, load } from "../src/kit/store";
+import { createScreen, type Element } from "../src/ui/lib/screen";
 
 const client = {} as never;
 
@@ -156,6 +160,40 @@ describe("createNet", () => {
     expect(await net.run(async () => 1)).toBe(1);
   });
 
+  test("after a timeout the next request waits for the slow one to end", async () => {
+    const net = createNet({ idle: async () => {}, timeoutMs: 10 });
+    const order: string[] = [];
+    const slow = net.run(async () => {
+      await sleep(40);
+      order.push("slow ended");
+    });
+    const next = net.run(async () => void order.push("next started"));
+    await expect(slow).rejects.toThrow("timeout");
+    await next;
+    expect(order).toEqual(["slow ended", "next started"]);
+  });
+
+  test("a task that throws at once frees the queue", async () => {
+    const net = createNet({ idle: async () => {} });
+    await expect(
+      net.run(() => {
+        throw new Error("sync");
+      }),
+    ).rejects.toThrow("sync");
+    expect(await net.run(async () => 2)).toBe(2);
+  });
+
+  test("whenIdle keeps every waiter", async () => {
+    const net = createNet({ idle: async () => {} });
+    const calls: number[] = [];
+    const p = net.run(() => sleep(5));
+    net.whenIdle(() => calls.push(1));
+    net.whenIdle(() => calls.push(2));
+    await p;
+    await sleep(1);
+    expect(calls).toEqual([1, 2]);
+  });
+
   test("whenIdle waits for the requests to end", async () => {
     const net = createNet({ idle: async () => {} });
     let drawn = false;
@@ -199,6 +237,21 @@ function fakeTimers() {
 }
 
 describe("createPoller", () => {
+  test("refresh works when taken off the poller", async () => {
+    const t = fakeTimers();
+    let runs = 0;
+    const { switchTo, refresh } = createPoller({
+      app: { after: t.after },
+      now: t.now,
+      tasks: { now: { every: 1000, run: async () => void runs++ } },
+    });
+    switchTo("now");
+    await sleep(0);
+    refresh();
+    await sleep(0);
+    expect(runs).toBe(2);
+  });
+
   test("polls only the active task, backs off on failure", async () => {
     const t = fakeTimers();
     const runs: string[] = [];
@@ -312,5 +365,49 @@ describe("settings and store", () => {
     expect(writes).toBe(3);
     keepCached("c", 42, 11 * 60_000);
     expect(writes).toBe(4);
+  });
+});
+
+const r = (id: string, x: number, colors = ["#FFFFFFFF"]): Element =>
+  ({
+    id,
+    type: "rectangle",
+    x,
+    y: 0,
+    width: 2,
+    height: 2,
+    fill: "solid",
+    fill_colors: colors,
+    border_width: 0,
+  }) as Element;
+
+describe("createScreen", () => {
+  test("sends only what changed, and hides then clears what went away", async () => {
+    sent.length = 0;
+    const screen = createScreen("t", client);
+    await screen.draw([r("a", 0), r("b", 5)]);
+    expect(sent.at(-1)!.draw!.map((e) => e.id)).toEqual(["a", "b"]);
+    await screen.draw([r("a", 0), r("b", 5)]);
+    expect(sent).toHaveLength(1);
+    await screen.draw([r("a", 0), r("b", 5, ["#FF0000FF"])]);
+    expect(sent.at(-1)!.draw!.map((e) => e.id)).toEqual(["b"]);
+    await screen.draw([r("a", 1)]);
+    const [draw, clear] = sent.slice(-2);
+    expect(draw!.draw!.map((e) => [e.id, e.x])).toEqual([
+      ["a", 1],
+      ["b", 400],
+    ]);
+    expect(clear!.clear).toEqual(["b"]);
+  });
+
+  test("a frame that arrives while one is sent replaces the ones before it", async () => {
+    sent.length = 0;
+    const screen = createScreen("t", client);
+    const first = screen.draw([r("a", 0)]);
+    void screen.draw([r("a", 1)]);
+    void screen.draw([r("a", 2)]);
+    await first;
+    await screen.idle();
+    expect(sent.map((s) => s.draw![0]!.x)).toEqual([0, 2]);
   });
 });

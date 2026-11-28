@@ -10,18 +10,16 @@ export const errorText = (e: unknown) =>
       ? e
       : String((e as { message?: unknown })?.message ?? e);
 
+const nothing = () => {};
+
 export function createNet({ idle, timeoutMs = 15000 }: NetProps) {
   let chain: Promise<unknown> = Promise.resolve();
   let busy = 0;
-  let waiting: (() => void) | null = null;
+  const waiting: (() => void)[] = [];
 
   const settle = () => {
     busy -= 1;
-    if (busy === 0 && waiting) {
-      const fn = waiting;
-      waiting = null;
-      fn();
-    }
+    if (busy === 0) for (const fn of waiting.splice(0)) fn();
   };
 
   const withTimeout = <T>(task: Promise<T>) =>
@@ -45,8 +43,30 @@ export function createNet({ idle, timeoutMs = 15000 }: NetProps) {
     },
     run<T>(task: () => Promise<T>): Promise<T> {
       busy += 1;
-      const result = chain.then(() => idle()).then(() => withTimeout(task()));
-      chain = result.then(settle, settle);
+      let release = nothing;
+      const before = chain;
+      chain = new Promise<void>((resolve) => (release = resolve));
+      const done = () => {
+        settle();
+        release();
+      };
+      let started = false;
+      const result = before
+        .then(() => idle())
+        .then(() => {
+          started = true;
+          let running: Promise<T>;
+          try {
+            running = task();
+          } catch (e) {
+            running = Promise.reject(e);
+          }
+          running.then(done, done);
+          return withTimeout(running);
+        });
+      result.catch(() => {
+        if (!started) done();
+      });
       return result;
     },
     async json<T>(url: string, init?: RequestInit): Promise<T> {
@@ -58,7 +78,7 @@ export function createNet({ idle, timeoutMs = 15000 }: NetProps) {
     },
     whenIdle(fn: () => void) {
       if (busy === 0) fn();
-      else waiting = fn;
+      else waiting.push(fn);
     },
   };
   return net;

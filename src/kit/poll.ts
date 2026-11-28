@@ -48,7 +48,7 @@ export function createPoller<K extends string>({
     if (gen === generation) schedule(key, gen, delay);
   };
 
-  return {
+  const poller = {
     get active() {
       return active;
     },
@@ -65,7 +65,7 @@ export function createPoller<K extends string>({
     refresh() {
       if (active !== null) {
         lastOk.delete(active);
-        this.switchTo(active);
+        poller.switchTo(active);
       }
     },
     stop() {
@@ -75,4 +75,5 @@ export function createPoller<K extends string>({
       active = null;
     },
   };
+  return poller;
 }
