@@ -11,7 +11,7 @@
     "lint": "oxlint",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "test": "bun test tests cli/tests",
+    "test": "bun test tests cli/tests && cd www && bun test tests",
     "cli:build": "bun run --cwd cli build"
   },
   "dependencies": {
