@@ -4,6 +4,10 @@
 
 Components for BUSY Bar apps, made for the 72x16 front display, with a few for the 160x80 back display. You copy their code into your app and change it there.
 
+## Apps using Barback UI
+
+- [Play, damn it!](https://github.com/nezdemkovski/busy-bar-playdamnit) — Steam status, online friends, and wishlist deals on BUSY Bar.
+
 ## Installation
 
 With barback, the [CLI](./cli), which brings a component with everything it needs and restocks it when there is a new version:
